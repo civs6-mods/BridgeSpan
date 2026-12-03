@@ -2,7 +2,7 @@
 
 在《文明 VI》的浅海和湖面上修桥，让陆军和商人从两岸通行，船只仍可穿过桥下水域。
 
-[English](README.md) · [Steam 创意工坊](https://steamcommunity.com/sharedfiles/filedetails/?id=3838759919) · [开发与打包](docs/DEVELOPMENT.md)
+[English](README.md) · [Steam 创意工坊](https://steamcommunity.com/sharedfiles/filedetails/?id=3838759919) · [开发与发布手册](docs/DEVELOPMENT.md)
 
 [![BridgeSpan gameplay demo](workshop/preview.jpg)](https://www.youtube.com/watch?v=GI03Ihe2g_Y)
 
