@@ -29,11 +29,11 @@ v47 通过游戏数据库里的桥面建筑登记通行能力。移动和商路�
 
 ## 发布
 
-模组沿用工坊的整数版本号。v52 对应 Git 标签 `v52` 和安装包 `BridgeSpan-v52.zip`。诊断工具有独立的 `diagnostics-v*` 标签。
+模组沿用工坊的整数版本号。v53 对应 Git 标签 `v53` 和安装包 `BridgeSpan-v53.zip`。诊断工具有独立的 `diagnostics-v*` 标签。
 
-1. 准备正式版时，在 `mod/BridgeSpan.modinfo`、`release-manifest.json`、`workshop/item.json` 中填写相同的版本，把该版本发布说明写在 `CHANGELOG.md` 顶部，并更新中英文 README 的下载链接。
-2. 完成回归，使用 `python scripts/package.py --tag v52` 验证版本和安装包。工坊与 GitHub 使用同一份文件清单。
-3. 向 `main` 提交 PR，待 `BridgeSpan offline regressions` 通过后合并。运行 `git fetch origin main`，确认远端合并提交的 SHA，在该提交创建标签（例如 `git tag -a v52 <合并提交SHA> -m "BridgeSpan v52"`），再运行 `git push origin v52`。示例中的数字随本次正式版本替换。
+1. 准备正式版时，在 `mod/BridgeSpan.modinfo`、`release-manifest.json`、`workshop/item.json` 中填写相同的版本，把该版本发布说明写在 `CHANGELOG.md` 顶部，并更新 README.md、README.en.md 与 README.zh-CN.md 的下载链接和兼容说明。在 docs/VERIFICATION.md 记录该版实际验证的组合与结果。
+2. 完成回归，使用 `python scripts/package.py --tag v53` 验证版本和安装包。工坊与 GitHub 使用同一份文件清单。
+3. 向 `main` 提交 PR，待 `BridgeSpan offline regressions` 通过后合并。运行 `git fetch origin main`，确认远端合并提交的 SHA，在该提交创建标签（例如 `git tag -a v53 <合并提交SHA> -m "BridgeSpan v53"`），再运行 `git push origin v53`。示例中的数字随本次正式版本替换。
 4. 标签触发 GitHub Actions 核验标签、模组版本和文件哈希，运行离线回归，再把可直接解压安装的 ZIP 附到对应 GitHub Release。发布后在 [Releases](https://github.com/civs6-mods/BridgeSpan/releases) 核对附件。已发布版本需要修订时使用新版本号。
 
 如需重跑，在 GitHub Actions 的“Publish BridgeSpan release”中从 `main` 选择“Run workflow”，填写已有的模组标签。重跑从该标签构建；若版本已发布，会下载并比较现有附件。
