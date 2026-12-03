@@ -10,9 +10,9 @@
 
 ## 当前版本
 
-[直接下载自由造桥 v51 安装包](https://github.com/civs6-mods/BridgeSpan/releases/download/v51/BridgeSpan-v51.zip) · [查看历史版本](https://github.com/civs6-mods/BridgeSpan/releases)
+[直接下载自由造桥 v52 安装包](https://github.com/civs6-mods/BridgeSpan/releases/download/v52/BridgeSpan-v52.zip) · [查看历史版本](https://github.com/civs6-mods/BridgeSpan/releases)
 
-**v51 已于 2026 年 11 月 20 日发布。** 本版修复改良设施选格和建造，合并重复的桥梁地图钉与搜索候选，并整理城市明细和收支报告中的内部桥梁组件。
+**v52 已于 2026 年 12 月 3 日发布。** 修复 Concise UI Reloaded 生产列表重复显示桥梁，以及 CQUI 无法购买单位和打开队列的问题。
 
 - 1 格石桥，以及 2 格、3 格跨海大桥，由城市生产；同一城市可以建多座。
 - 陆军、船只和商路都由游戏寻路，包括从桥身侧面离开或登船。
@@ -37,13 +37,13 @@
 
 | 路径 | 内容 |
 | --- | --- |
-| `mod/` | v51 完整可安装包，含 Lua、SQL、界面、编译美术资源 |
+| `mod/` | v52 完整可安装包，含 Lua、SQL、界面、编译美术资源 |
 | `art/damage/` | 三种跨度的可编辑 Blender 受损模型、构建脚本和资源模板 |
 | `native/` | v46 及更早版本使用的游戏核心源码 |
 | `tests/` | 选址、方案面板、清理、科技解锁、损坏与维修的离线回归 |
 | `scripts/` | 包完整性验证、离线测试与 ZIP 打包 |
 | `workshop/` | 工坊中英文说明、封面、截图及顺序 |
-| `release-manifest.json` | v51 的 66 个发布文件 SHA-256 清单 |
+| `release-manifest.json` | v52 的 69 个发布文件 SHA-256 清单 |
 
 快速验证与打包：
 
@@ -54,7 +54,7 @@ python scripts/test.py
 python scripts/package.py
 ```
 
-生成 `dist/BridgeSpan-v51.zip`。打包命令见[开发说明](docs/DEVELOPMENT.md)。
+生成 `dist/BridgeSpan-v52.zip`。打包命令见[开发说明](docs/DEVELOPMENT.md)。
 
 ## 问题诊断
 

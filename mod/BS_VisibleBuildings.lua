@@ -1,5 +1,6 @@
+include("BridgeSpan_UIList");
 function BS_IsCrossingMarker(buildingType)
-    return buildingType and buildingType:match("^BUILDING_BS_TILE_%d+_S%d+$")~=nil;
+    return type(buildingType) == "string" and buildingType:match("^BUILDING_BS_TILE_%d+_S%d+$")~=nil;
 end
 
 -- Both panels construct fresh parallel arrays for each inspected plot.
@@ -42,15 +43,16 @@ end
 -- CitySupport also feeds gameplay-oriented consumers. Filter just the view
 -- requested by the panel, retaining one root row per physical bridge.
 function BS_VisibleCityData(data, financial)
+    if type(data) ~= "table" or not BridgeSpan_IsUIList(data.BuildingsAndDistricts) then return data; end
     local rows = data.BuildingsAndDistricts;
     local visible;
     for index, district in ipairs(rows) do
-        local kind = district.Type or "";
+        local kind = type(district) == "table" and type(district.Type) == "string" and district.Type or "";
         local support = kind:match("^DISTRICT_BS_SUPPORT_");
-        if support or kind:match("^DISTRICT_BS_BRIDGE_") then
+        if (support or kind:match("^DISTRICT_BS_BRIDGE_")) and BridgeSpan_IsUIList(district.Buildings) then
             local buildings = {};
             for _, building in ipairs(district.Buildings) do
-                if not BS_IsCrossingMarker(building.Type) or (financial and markerHasIncomeOrCost(building)) then
+                if type(building) ~= "table" or not BS_IsCrossingMarker(building.Type) or (financial and markerHasIncomeOrCost(building)) then
                     buildings[#buildings + 1] = building;
                 end
             end

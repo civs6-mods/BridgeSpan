@@ -35,38 +35,35 @@ print("PASS: independent Shipbuilding gating for 1/2/3 spans and old work-site c
 local anchor=setup(3,1);
 local techs=Players[0].GetTechs;
 Players[0].GetTechs=function() return {HasTech=function(_,id) return id~=2 end}; end;
+city.GetDistricts=function() return {Members=function() return ipairs({}) end} end;
 city.GetBuildQueue=function() return {HasBeenPlaced=function() return false end} end;
 local function item(n,repair) return {Type="DISTRICT_BS_BRIDGE_"..n,Hash=n,Disabled=false,Repair=repair,ToolTip="original"} end;
 Modding={IsModActive=function() return false end};
 GameConfiguration.GetValue=function() return false end;
 Locale={Lookup=function(key) return key end};
 local baseItems={item(1),item(2),item(3)};
-GetData=function() return {City=city,DistrictItems=baseItems} end;
-local nativePurchaseCalls=0;
-local treasury={};
-ComposeDistrictForPurchase=function(row,selected,yield,source,reason)
-    assert(row.DistrictType=="DISTRICT_CANAL" and selected==city and source==treasury and reason=="cost");
-    nativePurchaseCalls=nativePurchaseCalls+1;
-    return true,yield;
-end;
+local purchases={};
+GetData=function() return {City=city,DistrictItems=baseItems,DistrictPurchases=purchases} end;
 include("ProductionPanel_BridgeSpan");
 for _,yield in ipairs({"YIELD_GOLD","YIELD_FAITH"}) do
-    local function excluded(name)
-        local allowed,entry=ComposeDistrictForPurchase({DistrictType=name},city,yield,treasury,"cost");
-        assert(not allowed and not entry,name);
+    local function add(name)
+        purchases[#purchases+1]={Type=name,Yield=yield};
     end
     for n=1,3 do
-        excluded("DISTRICT_BS_BRIDGE_"..n);
-        if n>1 then excluded("DISTRICT_BS_SUPPORT_"..n) end
+        add("DISTRICT_BS_BRIDGE_"..n);
+        if n>1 then add("DISTRICT_BS_SUPPORT_"..n) end
         for d=0,5 do
-            excluded("DISTRICT_BS_BRIDGE_"..n.."_D"..d);
-            for tile=2,n do excluded(B.SupportName(n,d,tile));end
+            add("DISTRICT_BS_BRIDGE_"..n.."_D"..d);
+            for tile=2,n do add(B.SupportName(n,d,tile));end
         end
     end
-    local allowed,entry=ComposeDistrictForPurchase({DistrictType="DISTRICT_CANAL"},city,yield,treasury,"cost");
-    assert(allowed and entry==yield);
+    add("DISTRICT_CANAL");
 end
-assert(nativePurchaseCalls==2);
+local visible=GetData().DistrictPurchases;
+assert(#visible==2 and #purchases>2);
+for index,yield in ipairs({"YIELD_GOLD","YIELD_FAITH"}) do
+    assert(visible[index].Type=="DISTRICT_CANAL" and visible[index].Yield==yield);
+end
 print("PASS: all bridge and support purchases excluded; ordinary gold and faith purchases retained");
 local data=GetData();
 assert(#data.DistrictItems==2,"sea entries no longer grouped");

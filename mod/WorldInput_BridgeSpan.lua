@@ -1,7 +1,8 @@
-if Modding.IsModActive("521b8777-0977-4859-a5ee-3e411a732e5c") then
-    include("HD_WorldInput");
-else
-    include("WorldInput_Expansion2");
+if type(ConfirmPlaceDistrict) ~= "function" or type(RealizePlotArtForDistrictPlacement) ~= "function"
+    or type(RealizeCurrentPlaceDistrictOrWonderPlot) ~= "function" or type(SetInsertModeParams) ~= "function"
+    or type(ExitPlacementMode) ~= "function" or not (PopupDialogInGame and PopupDialogInGame.new) then
+    print("[BridgeSpan] Active WorldInput does not expose the required placement functions.");
+    return;
 end
 include("BridgeSpan_DistrictCommon");
 local B=BridgeSpanDistrict;
@@ -47,8 +48,8 @@ local function highlight(choices)
     end
     previous=ordered;
 end
-function RealizePlotArtForDistrictPlacement()
-    local city,n=selection();if not n or not city then return baseArt();end
+function RealizePlotArtForDistrictPlacement(...)
+    local city,n=selection();if not n or not city then return baseArt(...);end
     if preview then return;end
     UILens.SetActive("DistrictPlacement");UIManager:SetUICursor(CursorTypes.RANGE_ATTACK);
     UILens.ClearLayerHexes(layer);
@@ -78,9 +79,9 @@ function RealizePlotArtForDistrictPlacement()
     for _,options in pairs(placements) do table.sort(options,preferredPlan);end
     LuaEvents.StrategicView_MapPlacement_AddDistrictPlacementShadowHexes(visible);
 end
-function RealizeCurrentPlaceDistrictOrWonderPlot()
+function RealizeCurrentPlaceDistrictOrWonderPlot(...)
     local city,n=selection();
-    if UI.GetInterfaceMode()~=InterfaceModeTypes.DISTRICT_PLACEMENT or not n then return baseHover();end
+    if UI.GetInterfaceMode()~=InterfaceModeTypes.DISTRICT_PLACEMENT or not n then return baseHover(...);end
     if preview then return; end
     if not city then highlight(nil);return;end
     if city:GetOwner()~=placementOwner or city:GetID()~=placementCityID or n~=placementSpan then RealizePlotArtForDistrictPlacement();end
@@ -92,7 +93,7 @@ function RealizeCurrentPlaceDistrictOrWonderPlot()
 end
 
 local function OnPlacementModeChanged(oldMode,newMode)
-    if oldMode==InterfaceModeTypes.DISTRICT_PLACEMENT and newMode~=oldMode then
+    if placementOwner and oldMode==InterfaceModeTypes.DISTRICT_PLACEMENT and newMode~=oldMode then
         LuaEvents.BridgeSpan_HidePlacementPicker();
         highlight(nil);
         previous={};
@@ -165,7 +166,7 @@ local function confirm(city,span)
     popup:AddCancelButton(Locale.Lookup("LOC_NO"),clearPreview);
     popup:Open();
 end
-function ConfirmPlaceDistrict(input)
+function ConfirmPlaceDistrict(...)
     local currency=UI.GetInterfaceModeParameter(CityCommandTypes.PARAM_YIELD_TYPE);
     if currency==YieldTypes.GOLD or currency==YieldTypes.FAITH then
         local hash=UI.GetInterfaceModeParameter(CityOperationTypes.PARAM_DISTRICT_TYPE);
@@ -173,9 +174,9 @@ function ConfirmPlaceDistrict(input)
             ExitPlacementMode(true);
             return;
         end
-        return baseConfirm(input);
+        return baseConfirm(...);
     end
-    local city,n=selection();if not n or not city then return baseConfirm(input);end
+    local city,n=selection();if not n or not city then return baseConfirm(...);end
     if preview then return;end
     RealizePlotArtForDistrictPlacement();
     local choices={};

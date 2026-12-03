@@ -1,5 +1,5 @@
 <?xml version='1.0' encoding='utf-8'?>
-<Mod id="6fc747c1-f24b-4c0d-a4c2-91b84f99f762" version="51">
+<Mod id="6fc747c1-f24b-4c0d-a4c2-91b84f99f762" version="52">
   <Properties>
     <Name>LOC_BS_MOD_NAME</Name>
     <Description>LOC_BS_MOD_DESCRIPTION</Description>
@@ -14,21 +14,9 @@
     <Criteria id="GS">
       <RuleSetInUse>RULESET_EXPANSION_2</RuleSetInUse>
     </Criteria>
-    <Criteria id="GS_DetailedMapTacks">
-      <RuleSetInUse>RULESET_EXPANSION_2</RuleSetInUse>
-      <ModInUse>4ecfcc62-5471-4435-b295-590df213e8d8</ModInUse>
-    </Criteria>
     <Criteria id="GS_MapSearchExtension">
       <RuleSetInUse>RULESET_EXPANSION_2</RuleSetInUse>
       <ModInUse>81423aeb-17fa-4b7b-ab73-0a25bfcb0e8c</ModInUse>
-    </Criteria>
-    <Criteria id="GS_Harmony">
-      <RuleSetInUse>RULESET_EXPANSION_2</RuleSetInUse>
-      <ModInUse>521b8777-0977-4859-a5ee-3e411a732e5c</ModInUse>
-    </Criteria>
-    <Criteria id="GS_BetterReportScreen">
-      <RuleSetInUse>RULESET_EXPANSION_2</RuleSetInUse>
-      <ModInUse>6f2888d4-79dc-415f-a8ff-f9d81d7afb53</ModInUse>
     </Criteria>
   </ActionCriteria>
   <LocalizedText>
@@ -83,7 +71,10 @@
         <LoadOrder>40000</LoadOrder>
       </Properties>
       <File>BridgeSpan_DistrictCommon.lua</File>
+      <File>ToolTipLoader_BridgeSpanUI.lua</File>
       <File>WorldInput_BridgeSpan.lua</File>
+      <File>BridgeSpan_UIList.lua</File>
+      <File>BridgeSpan_ProductionList.lua</File>
       <File>ProductionPanel_BridgeSpan.lua</File>
       <File>MapPinPopup_BridgeSpan.lua</File>
       <File>MapSearchPanel_BridgeSpan.lua</File>
@@ -99,36 +90,6 @@
       <File>BS_BridgeDistricts128.dds</File>
       <File>BS_BridgeDistricts256.dds</File>
     </ImportFiles>
-    <ReplaceUIScript id="BS_WorldInput" criteria="GS">
-      <Properties>
-        <LoadOrder>40000</LoadOrder>
-        <LuaContext>WorldInput</LuaContext>
-        <LuaReplace>WorldInput_BridgeSpan.lua</LuaReplace>
-      </Properties>
-    </ReplaceUIScript>
-    <!-- A third-party popup wins over the base adapter. Chain the known DMT
-         popup immediately after its own replacement at load order 12345. -->
-    <ReplaceUIScript id="BS_MapPinPopup" criteria="GS">
-      <Properties>
-        <LoadOrder>-1</LoadOrder>
-        <LuaContext>MapPinPopup</LuaContext>
-        <LuaReplace>MapPinPopup_BridgeSpan.lua</LuaReplace>
-      </Properties>
-    </ReplaceUIScript>
-    <ReplaceUIScript id="BS_DetailedMapTacksPopup" criteria="GS_DetailedMapTacks">
-      <Properties>
-        <LoadOrder>12346</LoadOrder>
-        <LuaContext>MapPinPopup</LuaContext>
-        <LuaReplace>MapPinPopup_BridgeSpan.lua</LuaReplace>
-      </Properties>
-    </ReplaceUIScript>
-    <ReplaceUIScript id="BS_ProductionPanel" criteria="GS">
-      <Properties>
-        <LoadOrder>160000</LoadOrder>
-        <LuaContext>ProductionPanel</LuaContext>
-        <LuaReplace>ProductionPanel_BridgeSpan.lua</LuaReplace>
-      </Properties>
-    </ReplaceUIScript>
     <ImportFiles id="BS_MapSearchExtension" criteria="GS_MapSearchExtension">
       <Properties>
         <LoadOrder>14101</LoadOrder>
@@ -137,18 +98,6 @@
     </ImportFiles>
     <ReplaceUIScript id="BS_PlotTooltip" criteria="GS">
       <Properties><LoadOrder>1</LoadOrder><LuaContext>PlotToolTip</LuaContext><LuaReplace>BS_PlotTooltip.lua</LuaReplace></Properties>
-    </ReplaceUIScript>
-    <ReplaceUIScript id="BS_CityOverview" criteria="GS">
-      <Properties><LoadOrder>1</LoadOrder><LuaContext>CityPanelOverview</LuaContext><LuaReplace>BS_CityOverview.lua</LuaReplace></Properties>
-    </ReplaceUIScript>
-    <ReplaceUIScript id="BS_HDCityOverview" criteria="GS_Harmony">
-      <Properties><LoadOrder>150001</LoadOrder><LuaContext>CityPanelOverview</LuaContext><LuaReplace>BS_CityOverview.lua</LuaReplace></Properties>
-    </ReplaceUIScript>
-    <ReplaceUIScript id="BS_ReportScreen" criteria="GS">
-      <Properties><LoadOrder>1</LoadOrder><LuaContext>ReportScreen</LuaContext><LuaReplace>BS_ReportScreen.lua</LuaReplace></Properties>
-    </ReplaceUIScript>
-    <ReplaceUIScript id="BS_BetterReportScreen" criteria="GS_BetterReportScreen">
-      <Properties><LoadOrder>1021</LoadOrder><LuaContext>ReportScreen</LuaContext><LuaReplace>BS_ReportScreen.lua</LuaReplace></Properties>
     </ReplaceUIScript>
     <UpdateDatabase id="BS_Worksites" criteria="GS">
       <Properties>
@@ -189,6 +138,9 @@
     <File>Districts.sql</File>
     <File>Icons.sql</File>
     <File>LICENSE.txt</File>
+    <File>ToolTipLoader_BridgeSpanUI.lua</File>
+    <File>BridgeSpan_UIList.lua</File>
+    <File>BridgeSpan_ProductionList.lua</File>
     <File>ProductionPanel_BridgeSpan.lua</File>
     <File>MapPinPopup_BridgeSpan.lua</File>
     <File>MapSearchPanel_BridgeSpan.lua</File>

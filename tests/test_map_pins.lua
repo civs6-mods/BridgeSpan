@@ -1,9 +1,4 @@
 local source=arg[1];
-local detailed=arg[2]=="detailed";
-Modding={IsModActive=function(id)
-    assert(id=="4ecfcc62-5471-4435-b295-590df213e8d8");
-    return detailed;
-end};
 local function icon(typeName)
     return {name="ICON_"..typeName,tooltip=typeName};
 end
@@ -25,16 +20,20 @@ end
 local players={[0]=options(),[1]=options()};
 local shown;
 include=function(name)
-    assert(name==(detailed and "mappinpopup_dmt" or "MapPinPopup"));
-    MapTacks={IconOptions=function(id)return players[id] end};
-    PopulateIconOptions=function()shown=MapTacks.IconOptions(0) end;
-    PopulateIconOptions();
+    assert(name=="BridgeSpan_UIList", "host must not be reloaded");
+    dofile(assert(source:match("^(.*[/\\])")) .. name .. ".lua");
 end
+MapTacks={IconOptions=function(id)return players[id], "host"; end};
+PopulateIconOptions=function()shown=MapTacks.IconOptions(0) end;
+PopulateIconOptions();
 dofile(source);
 local function check(grid)
     assert(#grid==3 and #grid[2]==4 and #grid[3]==2);
     assert(grid[2][1].tooltip=="DISTRICT_CAMPUS" and grid[2][2].tooltip=="DISTRICT_OTHER_MOD");
     assert(grid[2][3].tooltip=="DISTRICT_BS_BRIDGE_1" and grid[2][4].tooltip=="DISTRICT_BS_BRIDGE_2");
 end
+assert(#players[0][2]==43 and select(2,MapTacks.IconOptions(0))=="host");
 check(shown);check(MapTacks.IconOptions(1));check(MapTacks.IconOptions(0));
+players[0][2].customLayout = true;
+assert(MapTacks.IconOptions(0) == players[0]);
 print("PASS: map pin grid retains two bridge options, other mods and cached player layouts");

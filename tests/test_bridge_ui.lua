@@ -3,7 +3,7 @@ local flavor = arg[2];
 local extended = flavor == "extended";
 local stockIncludes = {};
 function include(name)
-    if name == "BS_VisibleBuildings" then dofile(folder .. name .. ".lua");
+    if name == "BS_VisibleBuildings" or name == "BridgeSpan_UIList" then dofile(folder .. name .. ".lua");
     else stockIncludes[name] = true; end
 end
 Modding = {IsModActive = function() return extended; end};
@@ -80,11 +80,11 @@ local function checkRows(data)
 end
 ViewPanelBreakdown = function(data) checkRows(data); return "rendered"; end;
 dofile(folder .. "BS_CityOverview.lua");
-assert(stockIncludes[extended and "DL_CityPanelOverview" or "CityPanelOverview_Expansion2"]);
+assert(not stockIncludes.DL_CityPanelOverview and not stockIncludes.CityPanelOverview_Expansion2);
 assert(ViewPanelBreakdown(city) == "rendered");
 GetCityData = function(id) assert(id == 17); return city; end;
 dofile(folder .. "BS_ReportScreen.lua");
-assert(stockIncludes[extended and "reportscreen" or "ReportScreen_Expansion2"]);
+assert(not stockIncludes.reportscreen and not stockIncludes.ReportScreen_Expansion2);
 checkRows(GetCityData(17));
 support.AdjacencyBonus = {Science = 2};
 local retained = GetCityData(17).BuildingsAndDistricts[3];

@@ -20,17 +20,8 @@ BridgeSpanDistrict={Length=function(h)if h==1 or h==2 then return h end end,
  PlacementDistrict=function(p)return {Hash=100+p.Span*6+p.Direction,Index=p.Span,Name="Bridge"}end,
  Find=function()return legal end,SameClearance=function()return unchanged end};
 GameInfo={Features={},Improvements={}};
-local withHarmony=arg[2]=="harmony";
-local worldInputLoaded=false;
-Modding={IsModActive=function(id)
-    assert(id=="521b8777-0977-4859-a5ee-3e411a732e5c");
-    return withHarmony;
-end};
 include=function(name)
-    if name=="BridgeSpan_DistrictCommon" then return end
-    assert(not worldInputLoaded and name==(withHarmony and "HD_WorldInput" or "WorldInput_Expansion2"),
-        "bridge placement replaced the active adjacent-improvement handlers");
-    worldInputLoaded=true;
+    assert(name=="BridgeSpan_DistrictCommon", "must preserve the initialized host WorldInput");
 end;
 ConfirmPlaceDistrict=function()calls.nativeConfirm=calls.nativeConfirm+1 end;
 RealizePlotArtForDistrictPlacement=function()calls.nativeArt=calls.nativeArt+1 end;
@@ -80,7 +71,6 @@ local function waterOnly()
  for _,i in ipairs(shadows)do assert(i<1000,"land bank revealed")end
 end
 dofile(source);
-assert(worldInputLoaded,"missing ruleset input script");
 RealizePlotArtForDistrictPlacement();waterOnly();equalsSet(painted,{10,30},"clickable anchors");
 RealizeCurrentPlaceDistrictOrWonderPlot();equalsSet(focused,{10},"ambiguous hover");
 local baseline={};for k,v in pairs(calls)do baseline[k]=v end

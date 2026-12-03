@@ -10,9 +10,9 @@ Build bridges across coast and lake tiles in Civilization VI. Land units and tra
 
 ## Current release
 
-[Download BridgeSpan v51 for manual installation](https://github.com/civs6-mods/BridgeSpan/releases/download/v51/BridgeSpan-v51.zip) · [All mod releases](https://github.com/civs6-mods/BridgeSpan/releases)
+[Download BridgeSpan v52 for manual installation](https://github.com/civs6-mods/BridgeSpan/releases/download/v52/BridgeSpan-v52.zip) · [All mod releases](https://github.com/civs6-mods/BridgeSpan/releases)
 
-**v51 was released on November 20, 2026.** It fixes improvement placement, bridge entries in map tacks and search, and the display of internal bridge components in city details and reports.
+**v52 was released on December 3, 2026.** Fixes duplicate bridge entries with Concise UI Reloaded and restores purchases and production queues with CQUI.
 
 - One-tile stone bridges and two-/three-tile sea bridges, built through city production. A city can build multiple bridges.
 - The game chooses paths for land units, ships and traders, including entry, exit and embarkation at the side of a bridge.
@@ -37,13 +37,13 @@ The bridge must cross consecutive coast or lake tiles belonging to the same prod
 
 | Path | Contents |
 | --- | --- |
-| `mod/` | Complete v51 installable package: Lua, SQL, UI, and compiled art |
+| `mod/` | Complete v52 installable package: Lua, SQL, UI, and compiled art |
 | `art/damage/` | Editable damaged Blender models, build scripts and resource templates for all three spans |
 | `native/` | Historical game-core sources for v46 and earlier |
 | `tests/` | Offline placement, picker, clearance, technology, damage and repair regressions |
 | `scripts/` | Package verification, offline tests and ZIP packaging |
 | `workshop/` | English, Simplified Chinese and combined descriptions, cover, screenshots and gallery order |
-| `release-manifest.json` | SHA-256 hashes for the 66 v51 release files |
+| `release-manifest.json` | SHA-256 hashes for the 69 v52 release files |
 
 Quick verification and packaging:
 
@@ -54,7 +54,7 @@ python scripts/test.py
 python scripts/package.py
 ```
 
-The ZIP is written to `dist/BridgeSpan-v51.zip`. See the [development guide](docs/DEVELOPMENT.md).
+The ZIP is written to `dist/BridgeSpan-v52.zip`. See the [development guide](docs/DEVELOPMENT.md).
 
 ## Diagnostics
 

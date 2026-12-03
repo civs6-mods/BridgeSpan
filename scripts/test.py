@@ -4,9 +4,11 @@ import subprocess,sys
 root=Path(__file__).resolve().parents[1]
 runner=root/'node_modules/fengari-node-cli/src/lua-cli.js'
 assert runner.is_file(),'Run npm ci first'
-cases=[('test_hover.lua','WorldInput_BridgeSpan.lua',[]),('test_hover.lua','WorldInput_BridgeSpan.lua',['harmony']),('test_picker.lua','BridgeSpan_PlacementPicker.lua',[])]
-for options in ([],['detailed']):
- cases.append(('test_map_pins.lua','MapPinPopup_BridgeSpan.lua',options))
+cases=[('test_hover.lua','WorldInput_BridgeSpan.lua',[]),('test_picker.lua','BridgeSpan_PlacementPicker.lua',[])]
+for panel in ('ProductionPanel', 'WorldInput', 'CityPanelOverview', 'ReportScreen', 'MapPinPopup', 'TechTree'):
+ cases.append(('test_ui_attach.lua','ToolTipLoader_BridgeSpanUI.lua',[panel]))
+cases.append(('test_production_compat.lua','ProductionPanel_BridgeSpan.lua',[]))
+cases.append(('test_map_pins.lua','MapPinPopup_BridgeSpan.lua',[]))
 for flavor in ('stock','extended'):
  cases.append(('test_bridge_ui.lua','MapSearchPanel_BridgeSpan.lua',[flavor]))
 for name,script,options in cases:

@@ -1,5 +1,17 @@
 # Changelog
 
+## 52 (2026-12-03)
+
+### 简体中文
+
+- Concise UI Reloaded 1.8.2 的新旧生产面板均只显示一个石桥入口和一个跨海大桥入口。已实测选定方向并开始生产石桥。
+- CQUI Community Edition 3.1 的金币、信仰购买和生产队列可正常使用。实测购买了侦察兵和自然学家，并在单城和多城市队列间切换。
+
+### English
+
+- Fixed duplicate bridge entries in both production views of Concise UI Reloaded 1.8.2. Verified stone bridge placement and construction start in game.
+- Restored gold and faith purchases and production queue access with CQUI Community Edition 3.1. Verified both purchases and switching between city and multi-city queues in game.
+
 ## 51 (2026-11-20)
 
 ### 简体中文
