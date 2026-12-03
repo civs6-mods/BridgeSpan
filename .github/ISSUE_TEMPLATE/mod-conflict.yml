@@ -1,0 +1,40 @@
+name: 模组冲突 / Mod conflict
+description: 报告与其他模组同时启用时的问题。 Report a problem when using BridgeSpan with another mod.
+body:
+  - type: input
+    id: versions
+    attributes:
+      label: 游戏和自由造桥版本 / Game and BridgeSpan versions
+      placeholder: Civilization VI 1.0.12.9, BridgeSpan v52
+    validations:
+      required: true
+  - type: input
+    id: mods
+    attributes:
+      label: 涉及的模组及其版本 / Other mods and their versions
+      description: 版本未知时可贴工坊链接。 A Workshop link helps if the version is unknown.
+    validations:
+      required: true
+  - type: dropdown
+    id: ruleset
+    attributes:
+      label: 规则集 / Ruleset
+      options:
+        - 风云变幻 / Gathering Storm
+        - 迭起兴衰 / Rise and Fall
+        - 标准规则 / Standard Rules
+        - 其他或不确定 / Other or unsure
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: 复现步骤和结果 / Steps and outcome
+      description: 点了什么？预期和实际发生了什么？ Which actions did you take, what did you expect, and what happened?
+    validations:
+      required: true
+  - type: textarea
+    id: attachments
+    attributes:
+      label: 补充材料（可选） / Additional details (optional)
+      description: 可附截图、日志、出问题前的存档或完整模组列表。 Screenshots, logs, a save from before the issue, or your full mod list can help.
