@@ -1,5 +1,10 @@
 # Changelog
 
+## 53
+
+- 支持在《真实河流（地图生成）》的大河与湖泊浅水格上造桥。桥面保留支持区域建设的河湖地貌。已在该模组生成的大河上验证石桥完工、勇士过河和桨帆船沿河通航。
+- Bridges can span shallow river and lake tiles in Real Rivers for Random Maps. River and lake features that allow districts are preserved. A warrior crossed a completed stone bridge and a galley sailed through the same tile on a generated Great River.
+
 ## 52 (2026-12-03)
 
 ### 简体中文

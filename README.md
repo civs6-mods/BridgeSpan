@@ -31,19 +31,19 @@ For manual installation, exit the game and extract the release ZIP into `Documen
 
 Stone bridges require **Engineering** in the standard technology tree, or **Arch** with Harmony in Diversity. Sea bridges require **Steel**. Both types also require **Shipbuilding**. Select a bridge in city production, choose a valid water tile, and confirm the layout, cost and removal warnings.
 
-The bridge must cross consecutive coast or lake tiles belonging to the same production city, with usable land at both ends. Bridge tiles cannot contain resources or other districts. Keep BridgeSpan enabled in saves containing its bridges.
+From v53, Real Rivers for Random Maps is supported. The bridge must cross consecutive shallow water tiles belonging to the same production city, with usable land at both ends. Bridge tiles cannot contain resources or other districts. Keep BridgeSpan enabled in saves containing its bridges.
 
 ## Repository layout
 
 | Path | Contents |
 | --- | --- |
-| `mod/` | Complete v52 installable package: Lua, SQL, UI, and compiled art |
+| `mod/` | Complete v53 installable package: Lua, SQL, UI, and compiled art |
 | `art/damage/` | Editable damaged Blender models, build scripts and resource templates for all three spans |
 | `native/` | Historical game-core sources for v46 and earlier |
 | `tests/` | Offline placement, picker, clearance, technology, damage and repair regressions |
 | `scripts/` | Package verification, offline tests and ZIP packaging |
 | `workshop/` | English, Simplified Chinese and combined descriptions, cover, screenshots and gallery order |
-| `release-manifest.json` | SHA-256 hashes for the 69 v52 release files |
+| `release-manifest.json` | SHA-256 hashes for the 69 v53 package files |
 
 Quick verification and packaging:
 
@@ -54,7 +54,7 @@ python scripts/test.py
 python scripts/package.py
 ```
 
-The ZIP is written to `dist/BridgeSpan-v52.zip`. See the [development guide](docs/DEVELOPMENT.md).
+The ZIP is written to `dist/BridgeSpan-v53.zip`. See the [development guide](docs/DEVELOPMENT.md).
 
 ## Diagnostics
 

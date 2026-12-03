@@ -14,6 +14,8 @@ db.executescript("""
     INSERT INTO Districts(DistrictType) VALUES ('DISTRICT_CANAL');
     CREATE TABLE Types(Type PRIMARY KEY, Kind);
     CREATE TABLE District_ValidTerrains(DistrictType, TerrainType);
+    CREATE TABLE Terrains(TerrainType PRIMARY KEY, Water, ShallowWater);
+    INSERT INTO Terrains VALUES ('TERRAIN_COAST',1,1),('TERRAIN_REAL_RIVER',1,1),('TERRAIN_REAL_LAKE',1,1),('TERRAIN_OCEAN',1,0);
     CREATE TABLE CivilopediaPageExcludes(SectionId, PageId);
     CREATE TABLE Buildings(BuildingType PRIMARY KEY,Name,Description,Cost,InternalOnly,PrereqDistrict);
     CREATE TABLE Buildings_XP2(BuildingType PRIMARY KEY,Bridge);
@@ -33,6 +35,10 @@ def values(sql):
 
 
 assert values("SELECT BuildingType FROM Buildings") == markers
+bridge_districts = values("SELECT DistrictType FROM Districts WHERE DistrictType GLOB 'DISTRICT_BS_*'")
+for terrain in ('TERRAIN_COAST', 'TERRAIN_REAL_RIVER', 'TERRAIN_REAL_LAKE'):
+    assert {row[0] for row in db.execute("SELECT DistrictType FROM District_ValidTerrains WHERE TerrainType=?", (terrain,))} == bridge_districts
+assert not values("SELECT DistrictType FROM District_ValidTerrains WHERE TerrainType='TERRAIN_OCEAN'")
 assert values("""SELECT DistrictType FROM Districts WHERE DistrictType GLOB 'DISTRICT_BS_*'
                  EXCEPT SELECT PageId FROM CivilopediaPageExcludes WHERE SectionId='DISTRICTS'"""
               ) == {"DISTRICT_BS_BRIDGE_1", "DISTRICT_BS_BRIDGE_2"}

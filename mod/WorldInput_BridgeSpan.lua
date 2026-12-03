@@ -158,7 +158,9 @@ local function confirm(city,span)
         local row=span.Clearance[tostring(span.Plots[segment])];
         for _,kind in ipairs({"Feature","Improvement"})do
             local id=row[kind];local info=(kind=="Feature" and GameInfo.Features or GameInfo.Improvements)[id];
-            if id~=-1 and info then text=text.."[NEWLINE]"..Locale.Lookup("LOC_BS_PLACEMENT_REMOVES",segment,Locale.Lookup(info.Name));end
+            if id~=-1 and info and not (kind=="Feature" and row.KeepFeature) then
+                text=text.."[NEWLINE]"..Locale.Lookup("LOC_BS_PLACEMENT_REMOVES",segment,Locale.Lookup(info.Name));
+            end
         end
     end
     popup:AddText(text);

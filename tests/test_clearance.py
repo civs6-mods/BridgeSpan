@@ -52,6 +52,20 @@ anchor.complete=true;Events.DistrictBuildProgressChanged.Fire(0,1,7,0,0,anchor.d
 assert(cleared==0,"partial removal before whole-footprint validation");
 assert(Map.GetPlot(1,0).feature==2 and Map.GetPlot(1,0).improvement==2,"unaffected tile modified");
 print("PASS: changed later segment aborts before any support clearance");
+local river=setup(2,1);
+local second=Map.GetPlot(1,0);
+GameInfo.Features[5]={FeatureType="FEATURE_REAL_RIVER_NORMAL",Removable=false};
+GameInfo.Features_XP2={FEATURE_REAL_RIVER_NORMAL={ValidDistrictPlacement=true}};
+second.feature=5; second.terrain=3;
+second.CanHaveDistrict=function() return false end;
+assert(not B.Find(city,river,2,1,false),"river feature ignored native placement veto");
+second.CanHaveDistrict=function() return true end;
+local crossing=assert(B.Find(city,river,2,1,false));
+assert(crossing.Clearance[tostring(second.index)].KeepFeature);
+river.district=GameInfo.Districts.DISTRICT_BS_BRIDGE_2_D1.Index;
+Events.DistrictAddedToMap.Fire(0,1,7,river.x,river.y,river.district);
+river.complete=true;Events.DistrictBuildProgressChanged.Fire(0,1,7,0,0,river.district);
+assert(second.feature==5 and second.district~=-1,"river feature lost under bridge support");
 print("CLEARANCE_REGRESSION_PASS");
 '''
 out=root/'build/clearance-acceptance.lua';out.write_text(fixture,encoding='utf-8')

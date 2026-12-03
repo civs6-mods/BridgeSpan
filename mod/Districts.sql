@@ -15,6 +15,13 @@ INSERT INTO Types(Type,Kind) VALUES('DISTRICT_BS_SUPPORT_3','KIND_DISTRICT');
 INSERT INTO Districts("DistrictType","Name","PrereqTech","PrereqCivic","Coast","Description","Cost","RequiresPlacement","RequiresPopulation","NoAdjacentCity","CityCenter","Aqueduct","InternalOnly","ZOC","FreeEmbark","HitPoints","CaptureRemovesBuildings","CaptureRemovesCityDefenses","PlunderType","PlunderAmount","TradeEmbark","MilitaryDomain","CostProgressionModel","CostProgressionParam1","TraitType","Appeal","Housing","Entertainment","OnePerCity","AllowsHolyCity","Maintenance","AirSlots","CitizenSlots","TravelTime","CityStrengthModifier","AdjacentToLand","CanAttack","AdvisorType","CaptureRemovesDistrict","MaxPerPlayer") SELECT 'DISTRICT_BS_SUPPORT_3','LOC_DISTRICT_BS_1_NAME',"PrereqTech",NULL,1,'LOC_DISTRICT_BS_DESCRIPTION',81,"RequiresPlacement",0,0,"CityCenter","Aqueduct",1,"ZOC","FreeEmbark","HitPoints","CaptureRemovesBuildings","CaptureRemovesCityDefenses","PlunderType","PlunderAmount","TradeEmbark","MilitaryDomain",'NO_COST_PROGRESSION',0,NULL,0,"Housing","Entertainment",0,"AllowsHolyCity",0,"AirSlots","CitizenSlots","TravelTime","CityStrengthModifier",0,"CanAttack","AdvisorType","CaptureRemovesDistrict","MaxPerPlayer" FROM Districts WHERE DistrictType='DISTRICT_CANAL';
 INSERT INTO District_ValidTerrains(DistrictType,TerrainType) VALUES('DISTRICT_BS_SUPPORT_3','TERRAIN_COAST');
 
+-- Worksites.sql copies these terrain registrations to the directional districts.
+INSERT INTO District_ValidTerrains (DistrictType, TerrainType)
+SELECT V.DistrictType, T.TerrainType FROM District_ValidTerrains AS V
+JOIN Terrains AS T ON T.Water = 1 AND T.ShallowWater = 1 AND T.TerrainType <> 'TERRAIN_COAST'
+WHERE V.TerrainType = 'TERRAIN_COAST' AND V.DistrictType IN
+    ('DISTRICT_BS_BRIDGE_1', 'DISTRICT_BS_BRIDGE_2', 'DISTRICT_BS_BRIDGE_3', 'DISTRICT_BS_SUPPORT_2', 'DISTRICT_BS_SUPPORT_3');
+
 UPDATE Districts SET Description='LOC_DISTRICT_BS_SEA_DESCRIPTION' WHERE DistrictType IN ('DISTRICT_BS_BRIDGE_2','DISTRICT_BS_BRIDGE_3');
 
 -- Native repairs reject InternalOnly districts. A zero construction limit

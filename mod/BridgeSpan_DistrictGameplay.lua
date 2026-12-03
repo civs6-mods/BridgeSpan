@@ -180,7 +180,8 @@ local function AttachSupports(city,plan)
             -- All support tiles have passed validation before any clearance.
             -- District placement removes these without builder harvest yields.
             if plot:GetImprovementType()~=-1 then ImprovementBuilder.SetImprovementType(plot,-1,city:GetOwner());end
-            if plot:GetFeatureType()~=-1 then TerrainBuilder.SetFeatureType(plot,-1);end
+            local feature=plot:GetFeatureType();
+            if feature~=-1 and not B.KeepsFeature(feature) then TerrainBuilder.SetFeatureType(plot,-1);end
             city:GetBuildQueue():CreateIncompleteDistrict(district,index,100);
         end
         assert(plot:GetDistrictType()==district,"Bridge support did not attach to water plot");

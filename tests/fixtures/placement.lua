@@ -16,6 +16,9 @@ GameConfiguration={IsAnyMultiplayer=function() return false; end};
 GameInfo={Districts={},Buildings={},Projects={},Terrains={TERRAIN_COAST={Index=1}},
     Technologies={BRIDGE_TECH={Index=1}}};
 local nextIndex=0;
+GameInfo.Terrains[1]={ShallowWater=true};
+GameInfo.Terrains[2]={ShallowWater=false};
+GameInfo.Terrains[3]={ShallowWater=true}; -- Custom shallow river terrain.
 local function district(name)
     nextIndex=nextIndex+1;
     local row={DistrictType=name,Index=nextIndex,Hash=nextIndex};
@@ -135,6 +138,7 @@ for n=1,3 do for d=0,5 do
     end
     for i=0,n-1 do
         local v=vectors[d+1]; local water=plots[key(i*v[1],i*v[2])];
+        water.terrain=3; assert(B.Find(city,anchor,n,d,false),"custom shallow river rejected"); water.terrain=1;
         for field,value in pairs({owner=-1,purchaseCity=otherCity,terrain=2,feature=1,
             resource=1,improvement=1,district=GameInfo.Districts.DISTRICT_CANAL.Index}) do
             local old=water[field]; water[field]=value;
