@@ -79,9 +79,15 @@ local function hasBridgeTechnology(owner,span)
     local tech=district.PrereqTech and GameInfo.Technologies[district.PrereqTech];
     return not tech or Players[owner]:GetTechs():HasTech(tech.Index);
 end
+function B.KeepsFeature(feature)
+    if feature==-1 then return false; end
+    local row=GameInfo.Features and GameInfo.Features[feature];
+    local xp=row and GameInfo.Features_XP2 and GameInfo.Features_XP2[row.FeatureType];
+    return xp~=nil and xp.ValidDistrictPlacement and not row.Removable and not row.NaturalWonder;
+end
 function B.CanClearPlot(city,plot,district)
     local feature=plot:GetFeatureType();local improvement=plot:GetImprovementType();
-    if feature~=-1 then
+    if feature~=-1 and not B.KeepsFeature(feature) then
         local row=GameInfo.Features and GameInfo.Features[feature];
         if not row or not row.Removable or row.NaturalWonder then return false;end
         local tech=row.RemoveTech and GameInfo.Technologies[row.RemoveTech];
@@ -122,7 +128,7 @@ function B.Find(city,anchor,n,d,allowRoot)
     local root;
     for i=1,n do
         if not plot or seen[plot:GetIndex()] or reserved[plot:GetIndex()] or not plot:IsWater()
-            or plot:GetTerrainType()~=GameInfo.Terrains.TERRAIN_COAST.Index
+            or not GameInfo.Terrains[plot:GetTerrainType()].ShallowWater
             or plot:GetOwner()~=owner or plot:GetResourceType()~=-1 then return; end
         if not B.BelongsToCity(plot,city) then return; end
         local district=plot:GetDistrictType();
@@ -135,7 +141,8 @@ function B.Find(city,anchor,n,d,allowRoot)
             local row=GameInfo.Districts[i==1 and ("DISTRICT_BS_BRIDGE_"..n.."_D"..d) or B.SupportName(n,d,i)];
             if not B.CanClearPlot(city,plot,row) then return;end
         end
-        clearance[tostring(plot:GetIndex())]={Feature=plot:GetFeatureType(),Improvement=plot:GetImprovementType()};
+        local feature=plot:GetFeatureType();
+        clearance[tostring(plot:GetIndex())]={Feature=feature,Improvement=plot:GetImprovementType(),KeepFeature=B.KeepsFeature(feature)};
         plots[i]=plot:GetIndex();seen[plot:GetIndex()]=true;
         plot=Map.GetAdjacentPlot(plot:GetX(),plot:GetY(),d);
     end
