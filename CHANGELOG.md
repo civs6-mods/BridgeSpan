@@ -1,9 +1,18 @@
 # Changelog
 
-## 53
+## 53 (2026-12-03)
 
-- 支持在《真实河流（地图生成）》的大河与湖泊浅水格上造桥。桥面保留支持区域建设的河湖地貌。已在该模组生成的大河上验证石桥完工、勇士过河和桨帆船沿河通航。
-- Bridges can span shallow river and lake tiles in Real Rivers for Random Maps. River and lake features that allow districts are preserved. A warrior crossed a completed stone bridge and a galley sailed through the same tile on a generated Great River.
+### 简体中文
+
+- 支持在《真实河流（地图生成）》允许建区域的大河与湖泊浅水格上造桥，完工后保留原有地貌。
+- 支持在东北亚地图的「大江（渡口）」上造桥。「大江（普通）」仍沿用地图的区域建造限制。
+- 已在真实河流自然生成的大河和东北亚原图渡口分别实测一格、两格、三格桥。每座桥均可完工，勇士全程步行过桥，桨帆船也能穿过桥格。
+
+### English
+
+- Bridges preserve river and lake features on shallow tiles that allow districts in Real Rivers for Random Maps.
+- Bridges can span ferry tiles on the Northeast Asia map. The map's district restriction still applies to ordinary Great River tiles.
+- In-game tests covered one-, two- and three-tile bridges on generated Great Rivers and on the Northeast Asia map's original ferry tiles. Warriors crossed each completed bridge on foot and galleys sailed through.
 
 ## 52 (2026-12-03)
 
