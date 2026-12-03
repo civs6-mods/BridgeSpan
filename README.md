@@ -31,7 +31,18 @@ For manual installation, exit the game and extract the release ZIP into `Documen
 
 Stone bridges require **Engineering** in the standard technology tree, or **Arch** with Harmony in Diversity. Sea bridges require **Steel**. Both types also require **Shipbuilding**. Select a bridge in city production, choose a valid water tile, and confirm the layout, cost and removal warnings.
 
-From v53, Real Rivers for Random Maps is supported. The bridge must cross consecutive shallow water tiles belonging to the same production city, with usable land at both ends. Bridge tiles cannot contain resources or other districts. Keep BridgeSpan enabled in saves containing its bridges.
+Choose a straight line of shallow water belonging to the city building the bridge, with usable land at both ends. Resources and other districts block placement. Keep BridgeSpan enabled in saves containing its bridges.
+
+## Map and UI compatibility
+
+| Mod | What to expect |
+| --- | --- |
+| Real Rivers for Random Maps | On generated Great Rivers and lakes, choose shallow tiles that allow districts. Construction preserves the river or lake feature. |
+| Northeast Asia | Build on Great River ferry tiles (大江（渡口）). Ordinary Great River tiles (大江（普通）) block districts. |
+| Concise UI Reloaded 1.8.2 | Both production views show one Stone Bridge entry and one Sea Bridge entry. |
+| CQUI Community Edition 3.1 | Gold and Faith purchases and the single-city and multi-city queues work with BridgeSpan enabled. |
+
+In-game map tests covered all three spans. A Warrior walked across each completed bridge and a Galley sailed through its water tiles. [Test scope](docs/VERIFICATION.md) · [Changelog](CHANGELOG.md)
 
 ## Repository layout
 
