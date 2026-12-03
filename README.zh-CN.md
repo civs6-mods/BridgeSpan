@@ -10,9 +10,9 @@
 
 ## 当前版本
 
-[直接下载自由造桥 v52 安装包](https://github.com/civs6-mods/BridgeSpan/releases/download/v52/BridgeSpan-v52.zip) · [查看历史版本](https://github.com/civs6-mods/BridgeSpan/releases)
+[直接下载自由造桥 v53 安装包](https://github.com/civs6-mods/BridgeSpan/releases/download/v53/BridgeSpan-v53.zip) · [查看历史版本](https://github.com/civs6-mods/BridgeSpan/releases)
 
-**v52 已于 2026 年 12 月 3 日发布。** 修复 Concise UI Reloaded 生产列表重复显示桥梁，以及 CQUI 无法购买单位和打开队列的问题。
+**v53 已于 2026 年 12 月 3 日发布。** 支持在《真实河流（地图生成）》的大河和东北亚地图的「大江（渡口）」上造一至三格桥。东北亚的「大江（普通）」仍遵循地图的区域建造限制。
 
 - 1 格石桥，以及 2 格、3 格跨海大桥，由城市生产；同一城市可以建多座。
 - 陆军、船只和商路都由游戏寻路，包括从桥身侧面离开或登船。

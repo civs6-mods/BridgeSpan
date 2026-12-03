@@ -10,9 +10,9 @@ Build bridges across coast and lake tiles in Civilization VI. Land units and tra
 
 ## Current release
 
-[Download BridgeSpan v52 for manual installation](https://github.com/civs6-mods/BridgeSpan/releases/download/v52/BridgeSpan-v52.zip) · [All mod releases](https://github.com/civs6-mods/BridgeSpan/releases)
+[Download BridgeSpan v53 for manual installation](https://github.com/civs6-mods/BridgeSpan/releases/download/v53/BridgeSpan-v53.zip) · [All mod releases](https://github.com/civs6-mods/BridgeSpan/releases)
 
-**v52 was released on December 3, 2026.** Fixes duplicate bridge entries with Concise UI Reloaded and restores purchases and production queues with CQUI.
+**v53 was released on December 3, 2026.** One- to three-tile bridges can span generated Great Rivers in Real Rivers for Random Maps and ferry tiles on the Northeast Asia map. Ordinary Great River tiles on the Northeast Asia map retain their district restriction.
 
 - One-tile stone bridges and two-/three-tile sea bridges, built through city production. A city can build multiple bridges.
 - The game chooses paths for land units, ships and traders, including entry, exit and embarkation at the side of a bridge.
