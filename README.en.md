@@ -1,27 +1,34 @@
 # BridgeSpan — Build Your Own Bridges
 
-[简体中文](README.zh-CN.md) · **English** · [Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3838759919) · [Development & release guide](docs/DEVELOPMENT.md)
+[简体中文](README.zh-CN.md) · **English** · [Subscribe on Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3838759919) · [Download v53](https://github.com/civs6-mods/BridgeSpan/releases/download/v53/BridgeSpan-v53.zip)
 
-Build bridges across coast and lake tiles in Civilization VI. Land units and traders cross between the shores, while ships can pass through the water tiles below.
+**Build your own bridges across the coast and lakes in Civilization VI.** Connect the shores for land units and traders, while ships can still travel through the bridge's water tiles.
 
-[![BridgeSpan gameplay demo](workshop/preview.jpg)](https://www.youtube.com/watch?v=GI03Ihe2g_Y)
+- Build **one-tile stone bridges** and **two- or three-tile sea bridges** through city production.
+- Build several bridges in one city; preview the bridge and both shores before confirming a layout.
+- See bridges under construction, then repair them through city production if they are pillaged.
 
-[Watch the gameplay demo on YouTube](https://www.youtube.com/watch?v=GI03Ihe2g_Y): before/after routes, land and naval passage, and 1–3-tile bridges.
+For **Windows Steam · Gathering Storm · single-player**. Supports Harmony in Diversity. In-game controls follow your game language: English or Simplified Chinese.
+
+> Enjoy building bridges with this mod? A **⭐ Star** at the top right of this page is a simple way to support the open-source project. Thank you!
+
+## See it in game
+
+A completed three-tile sea bridge, captured in Civilization VI. Click the image to watch the gameplay demo.
+
+[![A three-tile sea bridge connecting two shores in Civilization VI](workshop/gallery/01-three-tile-sea-bridge.jpg)](https://www.youtube.com/watch?v=GI03Ihe2g_Y)
+
+| One-tile stone bridge | Ships can still pass through |
+| --- | --- |
+| ![One-tile stone bridge in game](workshop/gallery/02-one-tile-stone-bridge.jpg) | ![A ship travelling through the water tiles of a sea bridge](workshop/gallery/08-naval-crossing.jpg) |
+
+[Watch the gameplay demo on YouTube](https://www.youtube.com/watch?v=GI03Ihe2g_Y): routes before and after construction, land and naval passage, and all three bridge lengths.
 
 ## Current release
 
 [Download BridgeSpan v53 for manual installation](https://github.com/civs6-mods/BridgeSpan/releases/download/v53/BridgeSpan-v53.zip) · [All mod releases](https://github.com/civs6-mods/BridgeSpan/releases)
 
 **v53 was released on December 3, 2026.** One- to three-tile bridges can span generated Great Rivers in Real Rivers for Random Maps and ferry tiles on the Northeast Asia map. Ordinary Great River tiles on the Northeast Asia map retain their district restriction.
-
-- One-tile stone bridges and two-/three-tile sea bridges, built through city production. A city can build multiple bridges.
-- The game chooses paths for land units, ships and traders, including entry, exit and embarkation at the side of a bridge.
-- Pillaging any segment damages the entire bridge and removes its crossing components. Standard movement still applies. In testing, a Warrior walked onto a damaged bridge tile and a Galley sailed into the middle tile. City production repairs one bridge per district repair order, like a Canal. Each bridge in the same city has its own condition. When upgrading a Workshop v43 save, a partially damaged bridge becomes damaged along its full span.
-- Multiple valid layouts use numbered options with bridge and A/B shore previews; a single valid layout goes straight to confirmation.
-- Eligible feature and improvement removal is shown before construction. Cancelling leaves them intact.
-- Supports the Windows Steam edition of Civilization VI, Gathering Storm, single-player, including Harmony in Diversity. See the [verification record](docs/VERIFICATION.md) for DX11/DX12 coverage.
-
-Names, descriptions, in-game controls and messages support Simplified Chinese and English, following the game language.
 
 ## Installation & use
 
@@ -33,6 +40,13 @@ Stone bridges require **Engineering** in the standard technology tree, or **Arch
 
 Choose a straight line of shallow water belonging to the city building the bridge, with usable land at both ends. Resources and other districts block placement. Keep BridgeSpan enabled in saves containing its bridges.
 
+<details>
+<summary>More about movement, damage and repair</summary>
+
+Land units, ships and traders use standard game pathfinding, including entry, exit and embarkation at the side of a bridge. Pillaging any segment damages the entire bridge and removes its crossing components. Standard movement still applies: in testing, a Warrior walked onto a damaged bridge tile and a Galley sailed into the middle tile. City production repairs one bridge per district repair order, like a Canal. Each bridge in the same city has its own condition. When upgrading a Workshop v43 save, a partially damaged bridge becomes damaged along its full span. Eligible feature and improvement removal is shown before construction; cancelling leaves them intact.
+
+</details>
+
 ## Map and UI compatibility
 
 | Mod | What to expect |
@@ -43,6 +57,9 @@ Choose a straight line of shallow water belonging to the city building the bridg
 | CQUI Community Edition 3.1 | Gold and Faith purchases and the single-city and multi-city queues work with BridgeSpan enabled. |
 
 In-game map tests covered all three spans. A Warrior walked across each completed bridge and a Galley sailed through its water tiles. [Test scope](docs/VERIFICATION.md) · [Changelog](CHANGELOG.md)
+
+<details>
+<summary>Development, repository layout and packaging</summary>
 
 ## Repository layout
 
@@ -66,6 +83,8 @@ python scripts/package.py
 ```
 
 The ZIP is written to `dist/BridgeSpan-v53.zip`. See the [development guide](docs/DEVELOPMENT.md).
+
+</details>
 
 ## Diagnostics
 
