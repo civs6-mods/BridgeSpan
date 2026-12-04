@@ -1,27 +1,34 @@
 # BridgeSpan 自由造桥
 
-在《文明 VI》的浅海和湖面上修桥，让陆军和商人从两岸通行，船只仍可穿过桥下水域。
+[English](README.md) · **简体中文** · [Steam 创意工坊订阅](https://steamcommunity.com/sharedfiles/filedetails/?id=3838759919) · [下载 v53 安装包](https://github.com/civs6-mods/BridgeSpan/releases/download/v53/BridgeSpan-v53.zip)
 
-[English](README.md) · [Steam 创意工坊](https://steamcommunity.com/sharedfiles/filedetails/?id=3838759919) · [开发与发布手册](docs/DEVELOPMENT.md)
+**在《文明 VI》的浅海和湖面上，自由修建连接两岸的桥梁。** 陆军和商人可以过桥，船只仍可穿过桥身水格。
 
-[![BridgeSpan gameplay demo](workshop/preview.jpg)](https://www.youtube.com/watch?v=GI03Ihe2g_Y)
+- **1 格石桥、2 格和 3 格跨海大桥**，直接由城市生产。
+- 同一城市可以造多座桥；确认前预览桥身和两岸，有多个合法方案时自由选择。
+- 普通地图上可见施工中的桥，遭到掠夺后可在城市生产面板维修。
 
-[观看实机演示（YouTube）](https://www.youtube.com/watch?v=GI03Ihe2g_Y)：修桥前后路径对比、水陆通行，以及 1～3 格桥梁效果。
+适用于 **Windows Steam 版 ·《风云变幻》· 单人游戏**，支持与《和而不同》搭配使用。游戏内按钮与提示支持简体中文和英语，跟随游戏语言切换。
+
+> 如果你喜欢在《文明6》里自由造桥，也欢迎点一下本页右上角的 **⭐ Star**，支持这个开源项目。谢谢！
+
+## 实机展示
+
+三格跨海大桥连接两岸，截图来自《文明 VI》游戏内。点击图片可观看实机演示。
+
+[![游戏内的三格跨海大桥，连接水域两端的陆地](workshop/gallery/01-three-tile-sea-bridge.jpg)](https://www.youtube.com/watch?v=GI03Ihe2g_Y)
+
+| 一格石桥 | 船只仍可通行 |
+| --- | --- |
+| ![游戏内的一格石桥](workshop/gallery/02-one-tile-stone-bridge.jpg) | ![船只经过跨海大桥的桥身水格](workshop/gallery/08-naval-crossing.jpg) |
+
+[观看实机演示（YouTube）](https://www.youtube.com/watch?v=GI03Ihe2g_Y)：修桥前后路径对比、水陆通行，以及三种跨度的桥梁效果。
 
 ## 当前版本
 
 [直接下载自由造桥 v53 安装包](https://github.com/civs6-mods/BridgeSpan/releases/download/v53/BridgeSpan-v53.zip) · [查看历史版本](https://github.com/civs6-mods/BridgeSpan/releases)
 
 **v53 已于 2026 年 12 月 3 日发布。** 支持在《真实河流（地图生成）》的大河和东北亚地图的「大江（渡口）」上造一至三格桥。东北亚的「大江（普通）」仍遵循地图的区域建造限制。
-
-- 1 格石桥，以及 2 格、3 格跨海大桥，由城市生产；同一城市可以建多座。
-- 陆军、船只和商路都由游戏寻路，包括从桥身侧面离开或登船。
-- 掠夺任意一格会损坏整座桥并移除各格的通行标记。受损后仍按原版规则移动。实测勇士可以走上受损桥格，桨帆船可以驶入桥身中间的水格。在城市生产面板使用区域维修，每完成一次修好一座桥。同城多座桥各自计算。载入工坊 v43 存档时，原来局部损坏的桥会转为整桥损坏。
-- 多个合法桥位用方案列表选择，预览桥身及 A/B 两岸；只有一个方案时直接确认。
-- 可移除的地貌、改良设施会在开工前提示，取消不会清理。
-- 支持 Windows Steam《风云变幻》单人游戏，支持与《和而不同》搭配使用。DX11、DX12 的实测范围见[验收记录](docs/VERIFICATION.md)。
-
-名称、简介、游戏内按钮与提示支持简体中文和英语，跟随游戏语言自动切换。
 
 ## 安装与使用
 
@@ -33,6 +40,13 @@
 
 沿直线选择属于生产城市的连续浅水格，两端都要有可用陆地。资源和其他区域会阻挡桥位。建有桥梁的存档请保持模组启用。
 
+<details>
+<summary>通行、受损与维修规则</summary>
+
+陆军、船只和商路都由游戏寻路，包括从桥身侧面离开或登船。掠夺任意一格会损坏整座桥并移除各格的通行标记，受损后仍按原版规则移动。实测勇士可以走上受损桥格，桨帆船可以驶入桥身中间的水格。在城市生产面板使用区域维修，每完成一次修好一座桥。同城多座桥各自计算。载入工坊 v43 存档时，原来局部损坏的桥会转为整桥损坏。可移除的地貌、改良设施会在开工前提示，取消不会清理。
+
+</details>
+
 ## 地图与界面兼容性
 
 | 模组 | 游戏内表现 |
@@ -43,6 +57,9 @@
 | CQUI Community Edition 3.1 | 可以用金币和信仰购买单位，也可以切换单城和多城市生产队列。 |
 
 两张地图都实测了 1、2、3 格桥。勇士从一岸步行到另一岸，桨帆船穿过桥身水格。[实测范围](docs/VERIFICATION.md) · [更新日志](CHANGELOG.md)
+
+<details>
+<summary>开发说明、仓库结构与打包</summary>
 
 ## 仓库结构
 
@@ -66,6 +83,8 @@ python scripts/package.py
 ```
 
 生成 `dist/BridgeSpan-v53.zip`。打包命令见[开发说明](docs/DEVELOPMENT.md)。
+
+</details>
 
 ## 问题诊断
 
