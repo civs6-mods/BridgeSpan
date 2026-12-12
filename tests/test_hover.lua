@@ -18,6 +18,8 @@ local options={[3]={[10]={p3}},[2]={[10]={p2},[30]={plan(30,2,2,{30,31})}},[1]={
 BridgeSpanDistrict={Length=function(h)if h==1 or h==2 then return h end end,
  VisitPlacements=function(_,n,cb) calls.visit=calls.visit+1;for anchor,choices in pairs(options[n])do cb(anchor,choices)end end,
  PlacementDistrict=function(p)return {Hash=100+p.Span*6+p.Direction,Index=p.Span,Name="Bridge"}end,
+ HasResourceSupport=function(s)return s.Span>1 and s.Clearance[tostring(s.Plots[2])].Resource==7 end,
+ ClearanceKey=function(s)return "approved-"..s.Anchor end,
  Find=function()return legal end,SameClearance=function()return unchanged end};
 GameInfo={Features={},Improvements={}};
 include=function(name)
@@ -50,12 +52,12 @@ Map={GetPlotByIndex=function(i)return {GetX=function()return i end,GetY=function
 SetInsertModeParams=function()end;
 CityManager={CanStartOperation=function()return legal,{warnings={"NATIVE_REMOVAL_WARNING"}} end,RequestOperation=function(_,_,params)requested=requested+1;lastRequest=params end};
 ExitPlacementMode=function()mode=0;handlers.mode(1,0)end;
-Locale={Lookup=function(key,...)return key..":"..table.concat({...},",")end};
+Locale={Lookup=function(key,...)return select("#",...)==0 and key or key..":"..table.concat({...},",")end};
 PopupDialogInGame={new=function(_,id)
  local p={id=id,buttons={}};popup=p;
  function p:AddTitle(t)self.title=t end
  function p:AddText(t)self.text=t end
- function p:AddConfirmButton(_,f)self.confirm=f end
+ function p:AddConfirmButton(label,f)self.confirm=f;self.confirmLabel=label end
  function p:AddCancelButton(_,f)self.cancel=f end
  function p:AddCustomButton(label,f)self.buttons[#self.buttons+1]={label=label,run=f}end
  function p:Open()end
@@ -114,6 +116,29 @@ assert(requested==1,"changed occupants removed without a new confirmation");unch
 local p=options[2][30][1];p.Clearance['31']={Feature=5,Improvement=6};
 GameInfo.Features[5]={Name='Kelp'};GameInfo.Improvements[6]={Name='Fishery'};
 ConfirmPlaceDistrict();assert(popup.text:find('Kelp',1,true) and popup.text:find('Fishery',1,true),'support clearance warnings omitted');popup.cancel();
+local sent;
+GameInfo.Resources={[7]={Name='Crabs'}};
+mode=1;hash=1;cursor=40;options[1][40]={p1};
+p1.Clearance['40'].Resource=7;
+ConfirmPlaceDistrict();assert(popup.text:find('LOC_BS_CLEAR_AT_START',1,true) and popup.text:find('Crabs',1,true));
+assert(popup.confirmLabel=='LOC_BS_CLEAR_ACCEPT');popup.cancel();
+mode=1;hash=2;cursor=30;
+PlayerOperations={EXECUTE_SCRIPT=88};
+UI.RequestPlayerOperation=function(owner,op,args)
+ assert(owner==0 and op==88 and requested==1);sent=args;
+end
+p.Clearance['31'].Resource=7;
+ConfirmPlaceDistrict();assert(popup.text:find('LOC_BS_PLACEMENT_REMOVES:2,Kelp / Crabs / Fishery',1,true));
+assert(popup.text:find('LOC_BS_CLEAR_AT_COMPLETION',1,true) and popup.confirmLabel=='LOC_BS_CLEAR_ACCEPT');
+popup.cancel();p.Clearance['30'].Resource=7;
+ConfirmPlaceDistrict();assert(popup.text:find('LOC_BS_CLEAR_TIMING',1,true));
+assert(popup.text:find('LOC_BS_PLACEMENT_REMOVES:1,Crabs',1,true));
+popup.cancel();assert(not sent and requested==1);
+p.Clearance['30'].Resource=-1;
+ConfirmPlaceDistrict();popup.confirm();
+assert(requested==2 and sent and sent.OnStart=='BridgeSpan_DistrictPlan' and sent.ConfirmedClearance=='approved-30');
+assert(sent.CityID==7 and sent.Anchor==30 and sent.Span==2 and sent.Direction==2);
+print("PASS: named bonus resource, cancellation and exact approval before native build");
 handlers.mode(1,0);mode=0;hash=99;RealizeCurrentPlaceDistrictOrWonderPlot();
 RealizePlotArtForDistrictPlacement();ConfirmPlaceDistrict();
 assert(calls.nativeArt==1 and calls.nativeHover==1 and calls.nativeConfirm==1,"stock canal/wonder fallback changed");

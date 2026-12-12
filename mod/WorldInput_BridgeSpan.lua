@@ -113,12 +113,21 @@ end
 local clearPreview;
 local function begin(city,span)
     preview=nil;
+    local selected=UI.GetHeadSelectedCity();
+    if UI.GetInterfaceMode()~=InterfaceModeTypes.DISTRICT_PLACEMENT or not selected
+        or selected:GetOwner()~=city:GetOwner() or selected:GetID()~=city:GetID() then clearPreview();return;end
     local anchor=Map.GetPlotByIndex(span.Anchor);
     local current=B.Find(city,anchor,span.Span,span.Direction,false);
     if not current or not B.SameClearance(span,current) then clearPreview();return;end
     local p=parameters(span);
     if not CityManager.CanStartOperation(city,CityOperationTypes.BUILD,p,true) then clearPreview();return;end
-    -- The chosen district type already identifies the exact span and direction.
+    -- Native placement only asks about the anchor. Send the exact support
+    -- contents the player approved before the ordinary district operation.
+    if B.HasResourceSupport(span) then
+        UI.RequestPlayerOperation(city:GetOwner(),PlayerOperations.EXECUTE_SCRIPT,
+            {OnStart="BridgeSpan_DistrictPlan",CityID=city:GetID(),Anchor=span.Anchor,Span=span.Span,
+             Direction=span.Direction,ConfirmedClearance=B.ClearanceKey(span)});
+    end
     CityManager.RequestOperation(city,CityOperationTypes.BUILD,p);
     highlight(nil);ExitPlacementMode();
 end
@@ -153,18 +162,31 @@ local function confirm(city,span)
     for _,message in ipairs(result and result[CityOperationResults.SUCCESS_CONDITIONS] or {})do
         text=text.."[NEWLINE]"..Locale.Lookup(message);
     end
-    -- Support tiles are attached later, so include their clearance explicitly.
-    for segment=2,span.Span do
+    -- Group the removals by deck tile. Some UI providers omit native
+    -- warnings, so also fill in any missing names on the anchor.
+    local clearFirst,clearLater=false,false;
+    for segment=1,span.Span do
         local row=span.Clearance[tostring(span.Plots[segment])];
-        for _,kind in ipairs({"Feature","Improvement"})do
-            local id=row[kind];local info=(kind=="Feature" and GameInfo.Features or GameInfo.Improvements)[id];
-            if id~=-1 and info and not (kind=="Feature" and row.KeepFeature) then
-                text=text.."[NEWLINE]"..Locale.Lookup("LOC_BS_PLACEMENT_REMOVES",segment,Locale.Lookup(info.Name));
+        local names={};
+        for _,kind in ipairs({"Feature","Resource","Improvement"})do
+            local id=row[kind];
+            if id and id~=-1 and not (kind=="Feature" and row.KeepFeature) then
+                local info=GameInfo[kind.."s"][id];
+                local name=Locale.Lookup(info.Name);
+                if segment>1 or not text:find(name,1,true) then names[#names+1]=name;end
+                if segment==1 then clearFirst=true;else clearLater=true;end
             end
         end
+        if #names>0 then text=text.."[NEWLINE]"..Locale.Lookup("LOC_BS_PLACEMENT_REMOVES",segment,table.concat(names," / "));end
+    end
+    local removing=clearFirst or clearLater;
+    if removing then
+        local timing=clearFirst and (clearLater and "LOC_BS_CLEAR_TIMING" or "LOC_BS_CLEAR_AT_START")
+            or "LOC_BS_CLEAR_AT_COMPLETION";
+        text=text.."[NEWLINE]"..Locale.Lookup(timing);
     end
     popup:AddText(text);
-    popup:AddConfirmButton(Locale.Lookup("LOC_YES"),function()begin(city,span);end);
+    popup:AddConfirmButton(Locale.Lookup(removing and "LOC_BS_CLEAR_ACCEPT" or "LOC_YES"),function()begin(city,span);end);
     popup:AddCancelButton(Locale.Lookup("LOC_NO"),clearPreview);
     popup:Open();
 end

@@ -1,5 +1,19 @@
 # Changelog
 
+## 54 (2026-12-13)
+
+### 简体中文
+
+- 造桥时可覆盖允许移除的鱼、螃蟹等加成资源。确认框按桥格列出要移除的资源、地貌和改良设施。取消会保留原状。
+- 首格在开工时移除，中间格和末格在完工时移除。不会获得收获收益。不能覆盖战略资源、奢侈资源或其他区域。
+- 修正同类桥已建成后，另一座桥的后续格可能因渔船等改良设施被错误排除的问题。
+
+### English
+
+- Bridges can replace eligible bonus resources such as Fish and Crabs. The confirmation lists resources, features and improvements by tile. Cancelling leaves them intact.
+- The first tile is cleared at placement and the remaining tiles at completion. There are no harvest yields. Strategic resources, luxuries and other districts still block placement.
+- Fixed valid bridge sites being excluded on improved water tiles after a similar bridge was built.
+
 ## 53 (2026-12-03)
 
 ### 简体中文

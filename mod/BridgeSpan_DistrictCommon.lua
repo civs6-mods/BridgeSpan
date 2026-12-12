@@ -85,30 +85,72 @@ function B.KeepsFeature(feature)
     local xp=row and GameInfo.Features_XP2 and GameInfo.Features_XP2[row.FeatureType];
     return xp~=nil and xp.ValidDistrictPlacement and not row.Removable and not row.NaturalWonder;
 end
+local function knowsTech(player,name)
+    if not name then return true;end
+    local row=GameInfo.Technologies[name];
+    return row and player:GetTechs():HasTech(row.Index);
+end
+local function visibleBonus(player,resource)
+    local row=GameInfo.Resources and GameInfo.Resources[resource];
+    if not row or row.ResourceClassType~="RESOURCECLASS_BONUS" then return false;end
+    local resources=player:GetResources();
+    if resources.IsResourceVisible and not resources:IsResourceVisible(row.Hash) then return false;end
+    if not knowsTech(player,row.PrereqTech) then return false;end
+    if not row.PrereqCivic then return true;end
+    local civic=GameInfo.Civics[row.PrereqCivic];
+    return civic and player:GetCulture():HasCivic(civic.Index);
+end
 function B.CanClearPlot(city,plot,district)
     local feature=plot:GetFeatureType();local improvement=plot:GetImprovementType();
+    local resource=plot:GetResourceType();local player=Players[city:GetOwner()];
+    if resource~=-1 and not visibleBonus(player,resource) then return false;end
     if feature~=-1 and not B.KeepsFeature(feature) then
         local row=GameInfo.Features and GameInfo.Features[feature];
         if not row or not row.Removable or row.NaturalWonder then return false;end
-        local tech=row.RemoveTech and GameInfo.Technologies[row.RemoveTech];
-        if tech and not Players[city:GetOwner()]:GetTechs():HasTech(tech.Index) then return false;end
+        if not knowsTech(player,row.RemoveTech) then return false;end
     end
     if improvement~=-1 then
         local row=GameInfo.Improvements and GameInfo.Improvements[improvement];
-        if not row or not row.Removable then return false;end
+        if not row or not row.Removable or row.BarbarianCamp or row.Goody or row.ImprovementOnRemove then return false;end
     end
-    if feature~=-1 or improvement~=-1 then
+    if feature~=-1 or improvement~=-1 or resource~=-1 then
         return plot:CanHaveDistrict(district.Index,city:GetOwner(),city:GetID());
     end
     return true;
 end
-function B.SameClearance(a,b)
-    for _,index in ipairs(a.Plots)do
-        local first=a.Clearance and a.Clearance[tostring(index)];
-        local second=b.Clearance and b.Clearance[tostring(index)];
-        if not first or not second or first.Feature~=second.Feature or first.Improvement~=second.Improvement then return false;end
+function B.Occupants(plot)
+    local feature=plot:GetFeatureType();local resource=plot:GetResourceType();local improvement=plot:GetImprovementType();
+    return {Feature=feature,KeepFeature=B.KeepsFeature(feature),Resource=resource,
+        Count=resource~=-1 and plot:GetResourceCount() or 0,Improvement=improvement,
+        Owner=improvement~=-1 and plot:GetImprovementOwner() or -1,
+        Pillaged=improvement~=-1 and plot:IsImprovementPillaged() or false};
+end
+function B.HasResourceSupport(plan)
+    for i=2,plan.Span do
+        local s=plan.Clearance[tostring(plan.Plots[i])];
+        if s and s.Resource and s.Resource~=-1 then return true;end
     end
-    return true;
+    return false;
+end
+function B.ClearanceKey(plan,first)
+    local parts={plan.Anchor,plan.Span,plan.Direction,plan.Start,plan.Finish};
+    for i=first or 1,#plan.Plots do
+        local index=plan.Plots[i];
+        local s=plan.Clearance[tostring(index)];
+        parts[#parts+1]=table.concat({index,s.Feature,s.KeepFeature and 1 or 0,s.Resource,s.Count,
+            s.Improvement,s.Owner,s.Pillaged and 1 or 0},",");
+    end
+    return table.concat(parts,"|");
+end
+function B.SameClearance(a,b)
+    return B.ClearanceKey(a)==B.ClearanceKey(b);
+end
+-- A placed, capped directional support can veto all further placements of
+-- its own type. Probe the generic support, which also permits mid-channel
+-- tiles that do not touch land. Actual art and construction stay directional.
+function B.SiteDistrict(n,i)
+    if i>1 then return GameInfo.Districts.DISTRICT_BS_SUPPORT_2;end
+    return GameInfo.Districts["DISTRICT_BS_BRIDGE_"..n];
 end
 function B.Find(city,anchor,n,d,allowRoot)
     if not city or not anchor or not n or n<1 or n>3 or not d or d%1~=0 or d<0 or d>5 then return; end
@@ -129,20 +171,18 @@ function B.Find(city,anchor,n,d,allowRoot)
     for i=1,n do
         if not plot or seen[plot:GetIndex()] or reserved[plot:GetIndex()] or not plot:IsWater()
             or not GameInfo.Terrains[plot:GetTerrainType()].ShallowWater
-            or plot:GetOwner()~=owner or plot:GetResourceType()~=-1 then return; end
+            or plot:GetOwner()~=owner then return; end
         if not B.BelongsToCity(plot,city) then return; end
         local district=plot:GetDistrictType();
         if district~=-1 then
-            if i~=1 or not allowRoot then return; end
+            if i~=1 or not allowRoot or plot:GetResourceType()~=-1 then return; end
             local span,direction=B.Length(district);
             if span~=n or (direction and direction~=d) then return; end
             if direction then root=GameInfo.Districts[district].DistrictType; end
         else
-            local row=GameInfo.Districts[i==1 and ("DISTRICT_BS_BRIDGE_"..n.."_D"..d) or B.SupportName(n,d,i)];
-            if not B.CanClearPlot(city,plot,row) then return;end
+            if not B.CanClearPlot(city,plot,B.SiteDistrict(n,i)) then return;end
         end
-        local feature=plot:GetFeatureType();
-        clearance[tostring(plot:GetIndex())]={Feature=feature,Improvement=plot:GetImprovementType(),KeepFeature=B.KeepsFeature(feature)};
+        clearance[tostring(plot:GetIndex())]=B.Occupants(plot);
         plots[i]=plot:GetIndex();seen[plot:GetIndex()]=true;
         plot=Map.GetAdjacentPlot(plot:GetX(),plot:GetY(),d);
     end

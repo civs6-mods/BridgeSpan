@@ -52,6 +52,35 @@ anchor.complete=true;Events.DistrictBuildProgressChanged.Fire(0,1,7,0,0,anchor.d
 assert(cleared==0,"partial removal before whole-footprint validation");
 assert(Map.GetPlot(1,0).feature==2 and Map.GetPlot(1,0).improvement==2,"unaffected tile modified");
 print("PASS: changed later segment aborts before any support clearance");
+-- Live HD case: the fishery is legal for the bridge but all hidden support
+-- districts have MaxPerPlayer=0. Preview and completion must agree from both banks.
+for n=2,3 do for dir=0,5 do
+ local first=setup(n,dir);local step=vectors[dir+1];
+ local firstRow=GameInfo.Districts["DISTRICT_BS_BRIDGE_"..n.."_D"..dir];
+ local last;
+ for i=1,n-1 do
+  last=Map.GetPlot(step[1]*i,step[2]*i);last.improvement=2;
+  last.CanHaveDistrict=function(_,typeID,owner,cid)
+   assert(owner==0 and cid==7);return typeID==GameInfo.Districts.DISTRICT_BS_SUPPORT_2.Index
+       or typeID==GameInfo.Districts["DISTRICT_BS_BRIDGE_"..n].Index;
+  end
+ end
+ local plan=assert(B.Find(city,first,n,dir,false),"fishery on a support blocked a legal bridge");
+ assert(B.Find(city,last,n,(dir+3)%6,false),"opposite bank rejected");
+ cleared=0;first.district=firstRow.Index;
+ Events.DistrictAddedToMap.Fire(0,1,7,0,0,first.district);
+ assert(cleared==0 and last.improvement==2);
+ first.complete=true;Events.DistrictBuildProgressChanged.Fire(0,1,7,0,0,first.district);
+ assert(cleared==n-1 and B.Records(city)[tostring(first.index)].Complete);
+ for i=2,n do
+  local water=Map.GetPlotByIndex(plan.Plots[i]);
+  assert(water.improvement==-1 and water.district==GameInfo.Districts[B.SupportName(n,dir,i)].Index);
+ end
+end end
+print("PASS: script-only supports on fisheries, both banks, six directions, two and three tiles");
+cleared=0;anchor=startThree();Map.GetPlot(2,0).CanHaveDistrict=function()return false end;
+anchor.complete=true;Events.DistrictBuildProgressChanged.Fire(0,1,7,0,0,anchor.district);
+assert(cleared==0 and Map.GetPlot(1,0).improvement==2,"late native veto ignored");
 local river=setup(2,1);
 local second=Map.GetPlot(1,0);
 GameInfo.Features[5]={FeatureType="FEATURE_REAL_RIVER_NORMAL",Removable=false};
@@ -66,6 +95,58 @@ river.district=GameInfo.Districts.DISTRICT_BS_BRIDGE_2_D1.Index;
 Events.DistrictAddedToMap.Fire(0,1,7,river.x,river.y,river.district);
 river.complete=true;Events.DistrictBuildProgressChanged.Fire(0,1,7,0,0,river.district);
 assert(second.feature==5 and second.district~=-1,"river feature lost under bridge support");
+local turn=106;Game={GetCurrentGameTurn=function()return turn end};
+GameInfo.Resources={
+ [8]={ResourceClassType="RESOURCECLASS_BONUS",Hash=101},
+ [9]={ResourceClassType="RESOURCECLASS_BONUS",Hash=102},
+ [10]={ResourceClassType="RESOURCECLASS_STRATEGIC",Hash=103},
+ [11]={ResourceClassType="RESOURCECLASS_LUXURY",Hash=104},
+ [12]={ResourceClassType="RESOURCECLASS_ARTIFACT",Hash=105},
+ [13]={ResourceClassType="RESOURCECLASS_BONUS",Hash=106,PrereqTech="TECH_UNKNOWN"},
+};
+Players[0].GetResources=function()return {IsResourceVisible=function(_,hash)return hash~=102 end}end;
+ResourceBuilder={SetResourceType=function(p,id,count)p.resource=id;p.resourceCount=count or 0 end};
+ImprovementBuilder.SetImprovementType=function(p,id,owner)assert(owner==0);p.improvement=id end;
+local function route()
+ local a=setup(3,1);local mid=Map.GetPlot(1,0);local last=Map.GetPlot(2,0);
+ for _,p in ipairs({a,mid,last})do p.CanHaveDistrict=function()return true end end
+ mid.resource=8;mid.resourceCount=2;mid.improvement=2;last.resource=8;
+ return a,mid,last;
+end
+local function approve(a,override)
+ local plan=assert(B.Find(city,a,3,1,false));
+ GameEvents.BridgeSpan_DistrictPlan.Fire(0,{CityID=7,Anchor=a.index,Span=3,Direction=1,
+  ConfirmedClearance=override or B.ClearanceKey(plan)});
+end
+local function start(a)
+ a.district=GameInfo.Districts.DISTRICT_BS_BRIDGE_3_D1.Index;
+ Events.DistrictAddedToMap.Fire(0,1,7,0,0,a.district);
+ return B.Records(city)[tostring(a.index)];
+end
+local function finish(a)
+ a.complete=true;Events.DistrictBuildProgressChanged.Fire(0,1,7,0,0,a.district);
+end
+local a,mid,last=route();
+for _,p in ipairs({a,mid,last})do
+ local saved=p.resource;
+ for _,r in ipairs({9,10,11,12,13})do p.resource=r;assert(not B.Find(city,a,3,1,false))end
+ p.resource=8;assert(B.Find(city,a,3,1,false));p.resource=saved;
+end
+assert(not start(a) and mid.resource==8 and mid.improvement==2,"automated build removed resources");
+a,mid,last=route();approve(a,"wrong");assert(not start(a));
+a,mid,last=route();approve(a);turn=turn+1;assert(not start(a));
+a,mid,last=route();approve(a);mid.resourceCount=1;assert(not start(a));
+a,mid,last=route();approve(a);assert(start(a));last.resource=11;finish(a);
+assert(mid.resource==8 and mid.improvement==2 and last.resource==11,"partial clear after changed resource");
+a,mid,last=route();approve(a);assert(start(a));local originalCreate=queue.CreateIncompleteDistrict;
+queue.CreateIncompleteDistrict=function(self,d,index)if index==last.index then error("test placement failure") end;originalCreate(self,d,index)end;
+finish(a);queue.CreateIncompleteDistrict=originalCreate;
+assert(mid.district==-1 and mid.resource==8 and mid.resourceCount==2 and mid.improvement==2 and last.resource==8,"rollback lost occupants");
+a,mid,last=route();approve(a);assert(start(a).ResourceConsent);
+assert(mid.resource==8 and mid.improvement==2 and last.resource==8,"cleared before completion");
+Events.LoadGameViewStateDone.Fire();finish(a);
+assert(mid.resource==-1 and mid.improvement==-1 and last.resource==-1 and mid.district~=-1 and last.district~=-1);
+print("PASS: resource visibility, mandatory consent, cancellation, stale state, rollback and completion");
 print("CLEARANCE_REGRESSION_PASS");
 '''
 out=root/'build/clearance-acceptance.lua';out.write_text(fixture,encoding='utf-8')
