@@ -1,6 +1,6 @@
 # BridgeSpan — Build Your Own Bridges
 
-[简体中文](README.zh-CN.md) · **English** · [Subscribe on Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3838759919) · [Download v53](https://github.com/civs6-mods/BridgeSpan/releases/download/v53/BridgeSpan-v53.zip)
+[简体中文](README.zh-CN.md) · **English** · [Subscribe on Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3838759919) · [Download v54](https://github.com/civs6-mods/BridgeSpan/releases/download/v54/BridgeSpan-v54.zip)
 
 **Build your own bridges across the coast and lakes in Civilization VI.** Connect the shores for land units and traders, while ships can still travel through the bridge's water tiles.
 
@@ -26,9 +26,11 @@ A completed three-tile sea bridge, captured in Civilization VI. Click the image 
 
 ## Current release
 
-[Download BridgeSpan v53 for manual installation](https://github.com/civs6-mods/BridgeSpan/releases/download/v53/BridgeSpan-v53.zip) · [All mod releases](https://github.com/civs6-mods/BridgeSpan/releases)
+[Download BridgeSpan v54 for manual installation](https://github.com/civs6-mods/BridgeSpan/releases/download/v54/BridgeSpan-v54.zip) · [All mod releases](https://github.com/civs6-mods/BridgeSpan/releases)
 
-**v53 was released on December 3, 2026.** One- to three-tile bridges can span generated Great Rivers in Real Rivers for Random Maps and ferry tiles on the Northeast Asia map. Ordinary Great River tiles on the Northeast Asia map retain their district restriction.
+**v54 · December 13, 2026**
+
+Bridges can now replace eligible bonus resources such as Fish and Crabs. Review resources, features and improvements by tile before building. Cancelling leaves them intact. The first tile is cleared at placement and the remaining tiles at completion. No harvest yields are awarded.
 
 ## Installation & use
 
@@ -38,12 +40,12 @@ For manual installation, exit the game and extract the release ZIP into `Documen
 
 Stone bridges require **Engineering** in the standard technology tree, or **Arch** with Harmony in Diversity. Sea bridges require **Steel**. Both types also require **Shipbuilding**. Select a bridge in city production, choose a valid water tile, and confirm the layout, cost and removal warnings.
 
-Choose a straight line of shallow water belonging to the city building the bridge, with usable land at both ends. Resources and other districts block placement. Keep BridgeSpan enabled in saves containing its bridges.
+Choose a straight line of shallow water belonging to the city building the bridge, with usable land at both ends. Luxuries, strategic resources and other districts block placement. Keep BridgeSpan enabled in saves containing its bridges.
 
 <details>
 <summary>More about movement, damage and repair</summary>
 
-Land units, ships and traders use standard game pathfinding, including entry, exit and embarkation at the side of a bridge. Pillaging any segment damages the entire bridge and removes its crossing components. Standard movement still applies: in testing, a Warrior walked onto a damaged bridge tile and a Galley sailed into the middle tile. City production repairs one bridge per district repair order, like a Canal. Each bridge in the same city has its own condition. When upgrading a Workshop v43 save, a partially damaged bridge becomes damaged along its full span. Eligible feature and improvement removal is shown before construction; cancelling leaves them intact.
+Land units, ships and traders use standard game pathfinding, including entry, exit and embarkation at the side of a bridge. Pillaging any segment damages the entire bridge and removes its crossing components. Standard movement still applies: in testing, a Warrior walked onto a damaged bridge tile and a Galley sailed into the middle tile. City production repairs one bridge per district repair order, like a Canal. Each bridge in the same city has its own condition. When upgrading a Workshop v43 save, a partially damaged bridge becomes damaged along its full span.
 
 </details>
 
@@ -65,13 +67,13 @@ In-game map tests covered all three spans. A Warrior walked across each complete
 
 | Path | Contents |
 | --- | --- |
-| `mod/` | Complete v53 installable package: Lua, SQL, UI, and compiled art |
+| `mod/` | Complete v54 installable package: Lua, SQL, UI, and compiled art |
 | `art/damage/` | Editable damaged Blender models, build scripts and resource templates for all three spans |
 | `native/` | Historical game-core sources for v46 and earlier |
 | `tests/` | Offline placement, picker, clearance, technology, damage and repair regressions |
 | `scripts/` | Package verification, offline tests and ZIP packaging |
 | `workshop/` | English, Simplified Chinese and combined descriptions, cover, screenshots and gallery order |
-| `release-manifest.json` | SHA-256 hashes for the 69 v53 package files |
+| `release-manifest.json` | SHA-256 hashes for the 69 v54 package files |
 
 Quick verification and packaging:
 
@@ -82,7 +84,7 @@ python scripts/test.py
 python scripts/package.py
 ```
 
-The ZIP is written to `dist/BridgeSpan-v53.zip`. See the [development guide](docs/DEVELOPMENT.md).
+The ZIP is written to `dist/BridgeSpan-v54.zip`. See the [development guide](docs/DEVELOPMENT.md).
 
 </details>
 

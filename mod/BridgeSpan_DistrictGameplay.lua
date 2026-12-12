@@ -121,13 +121,25 @@ local function DistrictDamageChanged(owner,districtID,cityID,x,y)
     end
 end
 
+-- Only keep approval between the UI script operation and the corresponding
+-- native BUILD. Never infer consent from an AI/automation placement or a save.
+local resourceApprovals={};
 local function Prepare(owner,request)
     if type(request)~="table" or GameConfiguration.IsAnyMultiplayer() then return; end
+    if type(request.CityID)~="number" or type(request.Anchor)~="number" or type(request.Span)~="number"
+        or type(request.Direction)~="number" then return;end
     local player=Players[owner];
     if not player or not player:IsHuman() or not player:IsTurnActive() then return; end
+    resourceApprovals[owner]=nil;
     local city=player:GetCities():FindID(request.CityID);
     local anchor=Map.GetPlotByIndex(request.Anchor or -1);
     local plan=B.Find(city,anchor,request.Span,request.Direction,false);
+    if request.ConfirmedClearance or (plan and B.HasResourceSupport(plan)) then
+        if plan and B.ClearanceKey(plan)==request.ConfirmedClearance then
+            resourceApprovals[owner]={CityID=plan.CityID,Turn=Game.GetCurrentGameTurn(),Key=B.ClearanceKey(plan,2)};
+        end
+        return;
+    end
     if plan then city:SetProperty(B.PendingKey(plan.Anchor),plan); end
 end
 GameEvents.BridgeSpan_DistrictPlan.Add(Prepare);
@@ -155,36 +167,80 @@ local function AllocateSlot(city,plan,records)
     end
 end
 
-local function AttachSupports(city,plan)
-    for i=2,plan.Span do
-        local plot=Map.GetPlotByIndex(plan.Plots[i]);
-        local district=plot and plot:GetDistrictType();
-        if not plot or not plot:IsWater() or not B.BelongsToCity(plot,city)
-            or (district~=-1 and district~=B.District(plan,i).Index) then return false; end
-        if district==-1 then
-            local approved=plan.Clearance and plan.Clearance[tostring(plot:GetIndex())];
-            -- Older saves reserved empty support tiles. Never remove a later,
-            -- unconfirmed improvement or a newly appeared feature.
-            local feature=approved and approved.Feature or -1;
-            local improvement=approved and approved.Improvement or -1;
-            if plot:GetFeatureType()~=feature or plot:GetImprovementType()~=improvement
-                or plot:GetResourceType()~=-1 or not B.CanClearPlot(city,plot,B.District(plan,i)) then return false;end
-        end
+local function SupportUnchanged(city,plot,plan,i)
+    local approved=plan.Clearance and plan.Clearance[tostring(plot:GetIndex())] or {};
+    -- Older records have no Resource field and can only cover an empty resource slot.
+    return plot:GetFeatureType()==(approved.Feature or -1)
+        and plot:GetImprovementType()==(approved.Improvement or -1)
+        and plot:GetResourceType()==(approved.Resource or -1)
+        and (plot:GetResourceType()==-1 or (plan.ResourceConsent and plot:GetResourceCount()==approved.Count))
+        and (not approved.Owner or approved.Owner==-1 or plot:GetImprovementOwner()==approved.Owner)
+        and B.CanClearPlot(city,plot,B.SiteDistrict(plan.Span,i));
+end
+
+-- Undo only supports created by this attempt. Never replace an occupant
+-- introduced by another script while the removals were in progress.
+local function RestoreSupport(city,s)
+    local p=Map.GetPlotByIndex(s.Index);
+    assert(p and p:IsWater() and B.BelongsToCity(p,city),"Support changed owner");
+    if s.Attempted and p:GetDistrictType()==s.District then
+        CityManager.DestroyDistrict(CityManager.GetDistrictAt(p));
     end
+    assert(p:GetDistrictType()==-1,"Support occupied");
+    if s.Feature~=-1 and p:GetFeatureType()==-1 then TerrainBuilder.SetFeatureType(p,s.Feature);end
+    assert(p:GetFeatureType()==s.Feature,"Feature changed");
+    if s.Resource~=-1 and p:GetResourceType()==-1 then ResourceBuilder.SetResourceType(p,s.Resource,s.Count);end
+    assert(p:GetResourceType()==s.Resource and (s.Resource==-1 or p:GetResourceCount()==s.Count),"Resource changed");
+    if s.Improvement~=-1 and p:GetImprovementType()==-1 then
+        ImprovementBuilder.SetImprovementType(p,s.Improvement,s.Owner);
+        if s.Pillaged then ImprovementBuilder.SetImprovementPillaged(p,true);end
+    end
+    assert(p:GetImprovementType()==s.Improvement,"Improvement changed");
+end
+
+local function PlaceSupports(city,plan,undo)
     for i=2,plan.Span do
         local index=plan.Plots[i];
         local plot=Map.GetPlotByIndex(index);
         local district=B.District(plan,i).Index;
         assert(plot and plot:IsWater() and B.BelongsToCity(plot,city),"Bridge water plot changed");
         if plot:GetDistrictType()==-1 then
-            -- All support tiles have passed validation before any clearance.
-            -- District placement removes these without builder harvest yields.
-            if plot:GetImprovementType()~=-1 then ImprovementBuilder.SetImprovementType(plot,-1,city:GetOwner());end
-            local feature=plot:GetFeatureType();
-            if feature~=-1 and not B.KeepsFeature(feature) then TerrainBuilder.SetFeatureType(plot,-1);end
+            assert(SupportUnchanged(city,plot,plan,i),"Bridge occupant changed during placement");
+            local s=B.Occupants(plot);s.Index=index;s.District=district;undo[#undo+1]=s;
+            if s.Improvement~=-1 then ImprovementBuilder.SetImprovementType(plot,-1,city:GetOwner());end
+            assert(plot:GetImprovementType()==-1 and plot:GetResourceType()==s.Resource,"Bridge clearance changed");
+            if s.Resource~=-1 then
+                assert(plot:GetResourceCount()==s.Count,"Bridge resource changed");
+                ResourceBuilder.SetResourceType(plot,-1);
+            end
+            assert(plot:GetResourceType()==-1 and plot:GetFeatureType()==s.Feature,"Bridge resource clearance failed");
+            if s.Feature~=-1 and not s.KeepFeature then TerrainBuilder.SetFeatureType(plot,-1);end
+            assert(plot:GetDistrictType()==-1 and plot:GetResourceType()==-1 and plot:GetImprovementType()==-1
+                and plot:GetFeatureType()==(s.KeepFeature and s.Feature or -1),"Bridge support changed");
+            s.Attempted=true;
             city:GetBuildQueue():CreateIncompleteDistrict(district,index,100);
         end
         assert(plot:GetDistrictType()==district,"Bridge support did not attach to water plot");
+    end
+end
+
+local function AttachSupports(city,plan)
+    for i=2,plan.Span do
+        local plot=Map.GetPlotByIndex(plan.Plots[i]);
+        local district=plot and plot:GetDistrictType();
+        if not plot or not plot:IsWater() or not B.BelongsToCity(plot,city)
+            or (district~=-1 and district~=B.District(plan,i).Index) then return false; end
+        if district==-1 and not SupportUnchanged(city,plot,plan,i) then return false;end
+    end
+    local undo={};
+    local ok,err=pcall(PlaceSupports,city,plan,undo);
+    if not ok then
+        print("[BridgeSpanDistrict] Support placement failed",tostring(err));
+        for i=#undo,1,-1 do
+            local restored,reason=pcall(RestoreSupport,city,undo[i]);
+            if not restored then print("[BridgeSpanDistrict] Support restore failed",undo[i].Index,tostring(reason));end
+        end
+        return false;
     end
     return true;
 end
@@ -294,6 +350,15 @@ local function Added(owner,districtID,cityID,x,y,districtType)
             if not plan and not direction then plan=B.Options(city,anchor,span,true)[1]; end
             city:SetProperty(pendingKey,nil);
             if pending and pending.Anchor==anchorIndex then city:SetProperty(B.LegacyPendingKey,nil); end
+            local approval=resourceApprovals[owner];resourceApprovals[owner]=nil;
+            if plan and B.HasResourceSupport(plan) then
+                if approval and approval.CityID==cityID and approval.Turn==Game.GetCurrentGameTurn()
+                    and approval.Key==B.ClearanceKey(plan,2) then
+                    plan.ResourceConsent=true;
+                else
+                    plan=nil;
+                end
+            end
             if plan then plan.Slot=AllocateSlot(city,plan,records); end
             if not plan or not plan.Slot then
                 local district=CityManager.GetDistrictAt(anchor);

@@ -1,5 +1,5 @@
 {
-  "version": 53,
+  "version": 54,
   "files": {
     "ArtDefs/Districts.artdef": "b0800579ff1b0782f90573bbdbd1ccb2cfe8df3ce6c9442ebbb357d4ee5878e4",
     "ArtDefs/Landmarks.artdef": "f1c8b11371078c22d713091a5efd687b33a90a69a8d7c2e56637fcc7a368e2e4",
@@ -15,9 +15,9 @@
     "BS_ReportScreen.lua": "6495abc6a9e551f5ee72a91baaf109a650ef0409eb620780f034d8102806dd6a",
     "BS_VisibleBuildings.lua": "5ab4c4c30554ac53e64c9fedd50b20123e546916ae8292b61d1937d448ee6393",
     "BridgeSpan.dep": "7700fb73204a5b71ca8bf6b87a03abd8c0389d86f5e252cfcb918bfef019bb79",
-    "BridgeSpan.modinfo": "d4c1bcfd205b86751b9f1ebe7c906aba6025a35022c7ea50a22de4a7a4759b74",
-    "BridgeSpan_DistrictCommon.lua": "5f7892a54057c4dca2bd5dec8a4c6c200b82c1fa5413b99f11d88b06c89d6391",
-    "BridgeSpan_DistrictGameplay.lua": "338fed0cd39748192403497dc69eae972d93b4c11fcfee36d957cc97f1ff17ff",
+    "BridgeSpan.modinfo": "fd430f0b50a6afef89ca53f06c4ba6bd766512f049bd721a44055d6689c632fb",
+    "BridgeSpan_DistrictCommon.lua": "3a1d66f7c966b8d9e6346babf804140354af0b6c5f7dcbe7a28da2b61235f191",
+    "BridgeSpan_DistrictGameplay.lua": "11ac14b7e805b6dde29517c50263d8bb51280de0e0ea38008a34601353e464b9",
     "BridgeSpan_PlacementPicker.lua": "4d0143ee8bbc11807b4e95177c053752d2289d2e89867e57995250be1f3827cb",
     "BridgeSpan_PlacementPicker.xml": "4b2498a1658be94b311196a0b9ddf84da4858c0be70c961b8e396837a9250220",
     "BridgeSpan_ProductionList.lua": "7ad84bb6179cadc3a128c876f27597b1fcf08b1f9c966eebfba2c46b1c35d264",
@@ -64,12 +64,12 @@
     "Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_DiffuseTint_BS_Damage_3_D_null": "31daaf1df069a3fc35d30db815b083b67d8d38286254918f1d23e77ad073953b",
     "Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_ProceduralNoiseTexture2D_0x304656c5": "a1c755480a0f0e19526710796daf8c8d36aa2b74c418832fa5f2155d617176bc",
     "ProductionPanel_BridgeSpan.lua": "fa873985880a9a30a12d561a6dbc5de651df2b240b99eff375166a7fe551c072",
-    "Text.xml": "cbcc6952214ac353ee2bd6acc042a8d2943b529a4b340d48c7d5262da6839b0e",
+    "Text.xml": "fa94d6eaa0ed820fd0dc30773b7c2d5523b753858cde38e2ef77b5129b69f407",
     "ToolTipLoader_BridgeSpanUI.lua": "da357c09dc33fc8dc3ef610f45689b27e2dc4d70e94d52b7851b1a145f3d4476",
     "Unlock.sql": "4fb6ed21869a5d17b70ae693abd5e489ea3ca905dc97abe7c87797362dc27b0a",
     "WorksiteIcons.sql": "8442918641eafd7f769886560af893c680688d8ce121f302eaba228ac3f27974",
     "Worksites.sql": "97baf169cac09dd236fc025553d6d9320be89c23e93ac3a3fa1488932e498562",
-    "WorldInput_BridgeSpan.lua": "0a6fd63f5c237a7e601f06595e3100c28212a7cca4231570f17638056cf000cf"
+    "WorldInput_BridgeSpan.lua": "239d54fe8a9abec44afc6519014c1688f1391078898fc42ad38c41e9988d85d2"
   },
   "workshopItem": "3838759919",
   "modId": "6fc747c1-f24b-4c0d-a4c2-91b84f99f762"

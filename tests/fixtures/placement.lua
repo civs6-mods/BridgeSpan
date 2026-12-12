@@ -99,6 +99,9 @@ local function plot(x,y,water)
     function p:GetFeatureType() return self.feature; end
     function p:GetResourceType() return self.resource; end
     function p:GetImprovementType() return self.improvement; end
+    function p:GetImprovementOwner() return self.owner; end
+    function p:IsImprovementPillaged() return self.improvementPillaged or false; end
+    function p:GetResourceCount() return self.resourceCount or 1; end
     function p:IsComplete() return self.complete; end
     function p:IsPillaged() return self.pillaged or false; end
     function p:SetPillaged(value)
