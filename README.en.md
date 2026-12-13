@@ -1,6 +1,6 @@
 # BridgeSpan — Build Your Own Bridges
 
-[简体中文](README.zh-CN.md) · **English** · [Subscribe to v55 on Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3838759919) · [Download v54](https://github.com/civs6-mods/BridgeSpan/releases/download/v54/BridgeSpan-v54.zip)
+[简体中文](README.zh-CN.md) · **English** · [Subscribe to v55 on Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3838759919) · [Download v55](https://github.com/civs6-mods/BridgeSpan/releases/download/v55/BridgeSpan-v55.zip)
 
 **Build your own bridges across the coast and lakes in Civilization VI.** Connect the shores for land units and traders, while ships can still travel through the bridge's water tiles.
 
@@ -24,17 +24,17 @@ A completed three-tile sea bridge, captured in Civilization VI. Click the image 
 
 [Watch the gameplay demo on YouTube](https://www.youtube.com/watch?v=GI03Ihe2g_Y): routes before and after construction, land and naval passage, and all three bridge lengths.
 
-## Current releases
+## Current release
 
-[Download BridgeSpan v54 for manual installation](https://github.com/civs6-mods/BridgeSpan/releases/download/v54/BridgeSpan-v54.zip) · [All mod releases](https://github.com/civs6-mods/BridgeSpan/releases)
+[Download BridgeSpan v55 for manual installation](https://github.com/civs6-mods/BridgeSpan/releases/download/v55/BridgeSpan-v55.zip) · [All mod releases](https://github.com/civs6-mods/BridgeSpan/releases)
 
-**Steam Workshop v55 · December 13, 2026**
+**v55 · December 13, 2026**
 
 Bridges can now replace eligible bonus resources such as Fish and Crabs. Review resources, features and improvements by tile before building. Cancelling leaves them intact. Construction clears the listed items from all bridge tiles as soon as work starts. Bridges already under construction in older saves keep their original clearing schedule. No harvest yields are awarded.
 
 ## Installation & use
 
-Subscribe to v55 on Steam Workshop, wait for the download to finish, and enable BridgeSpan in Additional Content. No external launcher is required.
+Subscribe on Steam Workshop, wait for the download to finish, and enable BridgeSpan in Additional Content. No external launcher is required.
 
 For manual installation, exit the game and extract the release ZIP into `Documents/My Games/Sid Meier's Civilization VI/Mods`. Check that `Mods/BridgeSpan/BridgeSpan.modinfo` exists, then enable BridgeSpan in Additional Content. For an upgrade, replace the entire previous mod folder. Use one installation method: the local copy and Workshop subscription share the same mod ID.
 
