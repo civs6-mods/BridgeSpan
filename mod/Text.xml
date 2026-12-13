@@ -2,22 +2,10 @@
 <GameData>
   <LocalizedText>
     <Row Tag="LOC_BS_CLEAR_AT_START" Language="zh_Hans_CN">
-      <Text>开工时移除上述内容，不会获得收获收益。</Text>
+      <Text>整座桥开工时将一次移除上述内容，不会获得收获收益。</Text>
     </Row>
     <Row Tag="LOC_BS_CLEAR_AT_START" Language="en_US">
-      <Text>These will be removed at placement without harvest yields.</Text>
-    </Row>
-    <Row Tag="LOC_BS_CLEAR_AT_COMPLETION" Language="zh_Hans_CN">
-      <Text>大桥完工时移除上述内容，不会获得收获收益。</Text>
-    </Row>
-    <Row Tag="LOC_BS_CLEAR_AT_COMPLETION" Language="en_US">
-      <Text>These will be removed when the bridge is complete, without harvest yields.</Text>
-    </Row>
-    <Row Tag="LOC_BS_CLEAR_TIMING" Language="zh_Hans_CN">
-      <Text>首格开工时清除，其余格完工时清除。不会获得收获收益。</Text>
-    </Row>
-    <Row Tag="LOC_BS_CLEAR_TIMING" Language="en_US">
-      <Text>The first tile is cleared at placement. Other tiles are cleared on completion. No harvest yields are awarded.</Text>
+      <Text>All listed items will be removed when construction starts. No harvest yields are awarded.</Text>
     </Row>
     <Row Tag="LOC_BS_CLEAR_ACCEPT" Language="zh_Hans_CN">
       <Text>确认移除并建造</Text>
@@ -50,16 +38,16 @@
       <Text>Sea Crossing</Text>
     </Row>
     <Row Tag="LOC_DISTRICT_BS_DESCRIPTION" Language="zh_Hans_CN">
-      <Text>沿直线跨越 1 格浅水地块（含「真实河流」的大河和湖泊），两端须落在陆地，桥头归属不限，可连接普通市中心；避开山地、运河区域和带运河外观标记的市中心，接桥的岸边不能有悬崖。全部桥身水格须属于生产城市，且没有其他区域。可移除的奖励资源、地貌和改良设施会在建造前列出。首格开工时清除，其余格完工时清除。战略资源和奢侈品资源不可覆盖。由城市生产建造，保留原有水域。[NEWLINE]途经桥梁的 [ICON_TradeRoute] 商路沿用原版运输效率规则，可提高来自目的地区域的 [ICON_Gold] 金币收益。加成取决于整条路线，并计入商路显示和结算。[NEWLINE]建造前还需研究“造船术”。陆军通行遵循所属文明的登船科技条件。</Text>
+      <Text>沿直线跨越 1 格浅水地块（含「真实河流」的大河和湖泊），两端须落在陆地，桥头归属不限，可连接普通市中心；避开山地、运河区域和带运河外观标记的市中心，接桥的岸边不能有悬崖。全部桥身水格须属于生产城市，且没有其他区域。建造前按格列出可移除的加成资源、地貌和改良设施。确认开工后整条路线一次清除，不会获得收获收益。战略资源和奢侈品资源不可覆盖。由城市生产建造，保留原有水域。[NEWLINE]途经桥梁的 [ICON_TradeRoute] 商路沿用原版运输效率规则，可提高来自目的地区域的 [ICON_Gold] 金币收益。加成取决于整条路线，并计入商路显示和结算。[NEWLINE]建造前还需研究“造船术”。陆军通行遵循所属文明的登船科技条件。</Text>
     </Row>
     <Row Tag="LOC_DISTRICT_BS_DESCRIPTION" Language="en_US">
-      <Text>City-produced bridge across one shallow water tile (including Great Rivers and lakes from Real Rivers for Random Maps). Land approaches may have any owner and may include ordinary City Centers. Mountain, Canal and canal-marked City Center approaches are excluded, and each approach edge must be cliff-free. Every deck tile must belong to the producing city and have no other district. Confirm removal of eligible bonus resources, features and improvements before construction. The first tile is cleared at placement and the others at completion. Strategic and luxury resources block placement.[NEWLINE][ICON_TradeRoute] Trade Routes passing through the bridge use the game's transportation efficiency rules and can multiply [ICON_Gold] Gold from districts at their destination. The bonus depends on the complete route and is included in normal trade yield displays and settlement.[NEWLINE]Construction also requires Shipbuilding. Land traversal follows the unit owner's embark technology requirements.</Text>
+      <Text>City-produced bridge across one shallow water tile (including Great Rivers and lakes from Real Rivers for Random Maps). Land approaches may have any owner and may include ordinary City Centers. Mountain, Canal and canal-marked City Center approaches are excluded, and each approach edge must be cliff-free. Every deck tile must belong to the producing city and have no other district. Confirm removal of eligible bonus resources, features and improvements before construction. All listed items are removed at the start of construction without harvest yields. Strategic and luxury resources block placement.[NEWLINE][ICON_TradeRoute] Trade Routes passing through the bridge use the game's transportation efficiency rules and can multiply [ICON_Gold] Gold from districts at their destination. The bonus depends on the complete route and is included in normal trade yield displays and settlement.[NEWLINE]Construction also requires Shipbuilding. Land traversal follows the unit owner's embark technology requirements.</Text>
     </Row>
     <Row Tag="LOC_DISTRICT_BS_SEA_DESCRIPTION" Language="zh_Hans_CN">
-      <Text>沿直线跨越 2～3 格浅水地块（含「真实河流」的大河和湖泊），两端须落在陆地，桥头归属不限，可连接普通市中心；避开山地、运河区域和带运河外观标记的市中心，接桥的岸边不能有悬崖。全部桥身水格须属于生产城市，且没有其他区域。可移除的奖励资源、地貌和改良设施会在建造前列出。首格开工时清除，其余格完工时清除。战略资源和奢侈品资源不可覆盖。选址后确认跨度和生产力，基础造价为 162 或 243。[NEWLINE]途经桥梁的 [ICON_TradeRoute] 商路沿用原版运输效率规则，可提高来自目的地区域的 [ICON_Gold] 金币收益。加成取决于整条路线，并计入商路显示和结算。[NEWLINE]建造前还需研究“造船术”。陆军通行遵循所属文明的登船科技条件。</Text>
+      <Text>沿直线跨越 2～3 格浅水地块（含「真实河流」的大河和湖泊），两端须落在陆地，桥头归属不限，可连接普通市中心；避开山地、运河区域和带运河外观标记的市中心，接桥的岸边不能有悬崖。全部桥身水格须属于生产城市，且没有其他区域。建造前按格列出可移除的加成资源、地貌和改良设施。确认开工后整条路线一次清除，不会获得收获收益。战略资源和奢侈品资源不可覆盖。选址后确认跨度和生产力，基础造价为 162 或 243。[NEWLINE]途经桥梁的 [ICON_TradeRoute] 商路沿用原版运输效率规则，可提高来自目的地区域的 [ICON_Gold] 金币收益。加成取决于整条路线，并计入商路显示和结算。[NEWLINE]建造前还需研究“造船术”。陆军通行遵循所属文明的登船科技条件。</Text>
     </Row>
     <Row Tag="LOC_DISTRICT_BS_SEA_DESCRIPTION" Language="en_US">
-      <Text>Cross 2–3 shallow water tiles (including Great Rivers and lakes from Real Rivers for Random Maps) in a straight line. Land approaches may have any owner and may include ordinary City Centers. Mountain, Canal and canal-marked City Center approaches are excluded, and each approach edge must be cliff-free. Every deck tile must belong to the producing city and have no other district. Confirm removal of eligible bonus resources, features and improvements before construction. The first tile is cleared at placement and the others at completion. Strategic and luxury resources block placement. Base costs are 162 or 243.[NEWLINE][ICON_TradeRoute] Trade Routes passing through the bridge use the game's transportation efficiency rules and can multiply [ICON_Gold] Gold from districts at their destination. The bonus depends on the complete route and is included in normal trade yield displays and settlement.[NEWLINE]Construction also requires Shipbuilding. Land traversal follows the unit owner's embark technology requirements.</Text>
+      <Text>Cross 2–3 shallow water tiles (including Great Rivers and lakes from Real Rivers for Random Maps) in a straight line. Land approaches may have any owner and may include ordinary City Centers. Mountain, Canal and canal-marked City Center approaches are excluded, and each approach edge must be cliff-free. Every deck tile must belong to the producing city and have no other district. Confirm removal of eligible bonus resources, features and improvements before construction. All listed items are removed at the start of construction without harvest yields. Strategic and luxury resources block placement. Base costs are 162 or 243.[NEWLINE][ICON_TradeRoute] Trade Routes passing through the bridge use the game's transportation efficiency rules and can multiply [ICON_Gold] Gold from districts at their destination. The bonus depends on the complete route and is included in normal trade yield displays and settlement.[NEWLINE]Construction also requires Shipbuilding. Land traversal follows the unit owner's embark technology requirements.</Text>
     </Row>
     <Row Tag="LOC_BS_NO_BRIDGE_SITE" Language="zh_Hans_CN">
       <Text>此城没有符合跨度和桥头条件的桥位。</Text>

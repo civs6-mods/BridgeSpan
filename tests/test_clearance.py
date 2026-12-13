@@ -11,6 +11,11 @@ GameInfo.Features={[2]={Removable=true,RemoveTech="TECH_REMOVE"},[3]={Removable=
 GameInfo.Improvements={[2]={Removable=true},[3]={Removable=false}};
 GameInfo.Technologies.TECH_REMOVE={Index=3};
 local cleared=0;
+local turn=106;Game={GetCurrentGameTurn=function()return turn end};
+local function confirm(plan,override)
+ GameEvents.BridgeSpan_DistrictPlan.Fire(0,{CityID=7,Anchor=plan.Anchor,Span=plan.Span,Direction=plan.Direction,
+  ConfirmedClearance=override or B.ClearanceKey(plan)});
+end
 TerrainBuilder={SetFeatureType=function(p,id) assert(id==-1);p.feature=id;cleared=cleared+1 end};
 ImprovementBuilder={SetImprovementType=function(p,id,owner) assert(id==-1 and owner==0);p.improvement=id;cleared=cleared+1 end};
 for n=1,3 do
@@ -35,20 +40,23 @@ for n=1,3 do
  assert(cleared==0,"preview removed something");
 end
 print("PASS: complete footprint checks, removal technology, native veto and changed confirmation");
-local function startThree()
+local function startThree(change)
  local anchor=setup(3,1);
  for i=1,2 do local p=Map.GetPlot(i,0);p.feature=2;p.improvement=2;p.CanHaveDistrict=function()return true end end
+ confirm(assert(B.Find(city,anchor,3,1,false)));
+ assert(Map.GetPlot(1,0).feature==2,"script confirmation cleared without a native build");
+ if change then change(Map.GetPlot(2,0)) end
  anchor.district=GameInfo.Districts.DISTRICT_BS_BRIDGE_3_D1.Index;
  Events.DistrictAddedToMap.Fire(0,1,7,anchor.x,anchor.y,anchor.district);
- assert(B.Records(city)[tostring(anchor.index)]);return anchor;
+ assert((B.Records(city)[tostring(anchor.index)]~=nil)==(change==nil));return anchor;
 end
-local anchor=startThree();assert(cleared==0,"support cleared before completion");
+local anchor=startThree();assert(cleared==4,"support not cleared at start");
+for i=1,2 do local p=Map.GetPlot(i,0);assert(p.feature==-1 and p.improvement==-1 and p.district==-1)end
 anchor.complete=true;Events.DistrictBuildProgressChanged.Fire(0,1,7,0,0,anchor.district);
-assert(cleared==4,"not all confirmed support occupants cleared");
+assert(cleared==4,"completion cleared twice");
 for i=1,2 do local p=Map.GetPlot(i,0);assert(p.feature==-1 and p.improvement==-1 and p.district~=-1)end
-print("PASS: completion clears only confirmed support occupants and attaches districts");
-cleared=0;anchor=startThree();Map.GetPlot(2,0).improvement=3;
-anchor.complete=true;Events.DistrictBuildProgressChanged.Fire(0,1,7,0,0,anchor.district);
+print("PASS: native start clears all confirmed tiles without creating supports or clearing twice");
+cleared=0;anchor=startThree(function(p)p.improvement=3 end);
 assert(cleared==0,"partial removal before whole-footprint validation");
 assert(Map.GetPlot(1,0).feature==2 and Map.GetPlot(1,0).improvement==2,"unaffected tile modified");
 print("PASS: changed later segment aborts before any support clearance");
@@ -67,9 +75,9 @@ for n=2,3 do for dir=0,5 do
  end
  local plan=assert(B.Find(city,first,n,dir,false),"fishery on a support blocked a legal bridge");
  assert(B.Find(city,last,n,(dir+3)%6,false),"opposite bank rejected");
- cleared=0;first.district=firstRow.Index;
+ confirm(plan);cleared=0;first.district=firstRow.Index;
  Events.DistrictAddedToMap.Fire(0,1,7,0,0,first.district);
- assert(cleared==0 and last.improvement==2);
+ assert(cleared==n-1 and last.improvement==-1 and last.district==-1);
  first.complete=true;Events.DistrictBuildProgressChanged.Fire(0,1,7,0,0,first.district);
  assert(cleared==n-1 and B.Records(city)[tostring(first.index)].Complete);
  for i=2,n do
@@ -78,8 +86,7 @@ for n=2,3 do for dir=0,5 do
  end
 end end
 print("PASS: script-only supports on fisheries, both banks, six directions, two and three tiles");
-cleared=0;anchor=startThree();Map.GetPlot(2,0).CanHaveDistrict=function()return false end;
-anchor.complete=true;Events.DistrictBuildProgressChanged.Fire(0,1,7,0,0,anchor.district);
+cleared=0;anchor=startThree(function(p)p.CanHaveDistrict=function()return false end end);
 assert(cleared==0 and Map.GetPlot(1,0).improvement==2,"late native veto ignored");
 local river=setup(2,1);
 local second=Map.GetPlot(1,0);
@@ -95,7 +102,6 @@ river.district=GameInfo.Districts.DISTRICT_BS_BRIDGE_2_D1.Index;
 Events.DistrictAddedToMap.Fire(0,1,7,river.x,river.y,river.district);
 river.complete=true;Events.DistrictBuildProgressChanged.Fire(0,1,7,0,0,river.district);
 assert(second.feature==5 and second.district~=-1,"river feature lost under bridge support");
-local turn=106;Game={GetCurrentGameTurn=function()return turn end};
 GameInfo.Resources={
  [8]={ResourceClassType="RESOURCECLASS_BONUS",Hash=101},
  [9]={ResourceClassType="RESOURCECLASS_BONUS",Hash=102},
@@ -115,8 +121,7 @@ local function route()
 end
 local function approve(a,override)
  local plan=assert(B.Find(city,a,3,1,false));
- GameEvents.BridgeSpan_DistrictPlan.Fire(0,{CityID=7,Anchor=a.index,Span=3,Direction=1,
-  ConfirmedClearance=override or B.ClearanceKey(plan)});
+ confirm(plan,override);
 end
 local function start(a)
  a.district=GameInfo.Districts.DISTRICT_BS_BRIDGE_3_D1.Index;
@@ -137,13 +142,44 @@ a,mid,last=route();approve(a,"wrong");assert(not start(a));
 a,mid,last=route();approve(a);turn=turn+1;assert(not start(a));
 a,mid,last=route();approve(a);mid.resourceCount=1;assert(not start(a));
 a,mid,last=route();approve(a);assert(start(a));last.resource=11;finish(a);
-assert(mid.resource==8 and mid.improvement==2 and last.resource==11,"partial clear after changed resource");
-a,mid,last=route();approve(a);assert(start(a));local originalCreate=queue.CreateIncompleteDistrict;
+assert(mid.resource==-1 and mid.improvement==-1 and last.resource==11,"new resource cleared");
+-- A replacement of exactly the type removed at placement is still new.
+a,mid,last=route();approve(a);assert(start(a));mid.resource=8;mid.resourceCount=2;mid.improvement=2;last.resource=8;
+Events.LoadGameViewStateDone.Fire();finish(a);
+assert(mid.resource==8 and mid.improvement==2 and last.resource==8 and last.district==-1);
+-- Even with no resource present, later improvements require explicit consent.
+a,mid,last=route();mid.resource=-1;last.resource=-1;
+assert(not start(a) and mid.improvement==2);
+-- Native placement has already removed the anchor. Restore it too if a later
+-- removal fails and do not create any support districts during the attempt.
+a,mid,last=route();a.resource=8;a.resourceCount=3;approve(a);a.resource=-1;
+local remove=ResourceBuilder.SetResourceType;
+ResourceBuilder.SetResourceType=function(p,id,count)
+ if p==last and id==-1 then error("injected clearance failure") end;remove(p,id,count);
+end;
+assert(not start(a) and a.district==-1);ResourceBuilder.SetResourceType=remove;
+assert(a.resource==8 and a.resourceCount==3 and mid.resource==8 and mid.resourceCount==2 and mid.improvement==2 and last.resource==8);
+assert(mid.district==-1 and last.district==-1);
+-- A v54 save has the original occupants and consent. Loading never changes
+-- these tiles. Its existing agreement still applies on successful completion.
+local function legacy()
+ local a,mid,last=route();local r=assert(B.Find(city,a,3,1,false));
+ r.ResourceConsent=true;r.Slot=1;r.TileArt=true;r.Root=B.PlacementDistrict(r).DistrictType;
+ a.district=B.PlacementDistrict(r).Index;city:SetProperty(B.Key,{[tostring(a.index)]=r});
+ Events.LoadGameViewStateDone.Fire();assert(mid.resource==8 and mid.improvement==2 and last.resource==8);
+ return a,mid,last;
+end
+a,mid,last=legacy();finish(a);
+assert(mid.resource==-1 and mid.improvement==-1 and last.resource==-1 and mid.district~=-1 and last.district~=-1);
+a,mid,last=legacy();local originalCreate=queue.CreateIncompleteDistrict;
 queue.CreateIncompleteDistrict=function(self,d,index)if index==last.index then error("test placement failure") end;originalCreate(self,d,index)end;
 finish(a);queue.CreateIncompleteDistrict=originalCreate;
 assert(mid.district==-1 and mid.resource==8 and mid.resourceCount==2 and mid.improvement==2 and last.resource==8,"rollback lost occupants");
-a,mid,last=route();approve(a);assert(start(a).ResourceConsent);
-assert(mid.resource==8 and mid.improvement==2 and last.resource==8,"cleared before completion");
+a,mid,last=route();approve(a);local started=assert(start(a));
+assert(not started.ResourceConsent and started.Clearance[tostring(mid.index)].Resource==-1);
+assert(mid.resource==-1 and mid.improvement==-1 and last.resource==-1,"not cleared at placement");
+assert(mid.district==-1 and last.district==-1 and not started.Complete);
+Events.DistrictBuildProgressChanged.Fire(0,1,7,0,0,a.district);
 Events.LoadGameViewStateDone.Fire();finish(a);
 assert(mid.resource==-1 and mid.improvement==-1 and last.resource==-1 and mid.district~=-1 and last.district~=-1);
 print("PASS: resource visibility, mandatory consent, cancellation, stale state, rollback and completion");

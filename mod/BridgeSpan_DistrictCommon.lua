@@ -125,10 +125,10 @@ function B.Occupants(plot)
         Owner=improvement~=-1 and plot:GetImprovementOwner() or -1,
         Pillaged=improvement~=-1 and plot:IsImprovementPillaged() or false};
 end
-function B.HasResourceSupport(plan)
+function B.NeedsSupportClearance(plan)
     for i=2,plan.Span do
         local s=plan.Clearance[tostring(plan.Plots[i])];
-        if s and s.Resource and s.Resource~=-1 then return true;end
+        if s.Resource~=-1 or s.Improvement~=-1 or (s.Feature~=-1 and not s.KeepFeature) then return true;end
     end
     return false;
 end
