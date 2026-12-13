@@ -123,7 +123,7 @@ local function begin(city,span)
     if not CityManager.CanStartOperation(city,CityOperationTypes.BUILD,p,true) then clearPreview();return;end
     -- Native placement only asks about the anchor. Send the exact support
     -- contents the player approved before the ordinary district operation.
-    if B.HasResourceSupport(span) then
+    if B.NeedsSupportClearance(span) then
         UI.RequestPlayerOperation(city:GetOwner(),PlayerOperations.EXECUTE_SCRIPT,
             {OnStart="BridgeSpan_DistrictPlan",CityID=city:GetID(),Anchor=span.Anchor,Span=span.Span,
              Direction=span.Direction,ConfirmedClearance=B.ClearanceKey(span)});
@@ -164,7 +164,7 @@ local function confirm(city,span)
     end
     -- Group the removals by deck tile. Some UI providers omit native
     -- warnings, so also fill in any missing names on the anchor.
-    local clearFirst,clearLater=false,false;
+    local removing=false;
     for segment=1,span.Span do
         local row=span.Clearance[tostring(span.Plots[segment])];
         local names={};
@@ -174,16 +174,13 @@ local function confirm(city,span)
                 local info=GameInfo[kind.."s"][id];
                 local name=Locale.Lookup(info.Name);
                 if segment>1 or not text:find(name,1,true) then names[#names+1]=name;end
-                if segment==1 then clearFirst=true;else clearLater=true;end
+                removing=true;
             end
         end
         if #names>0 then text=text.."[NEWLINE]"..Locale.Lookup("LOC_BS_PLACEMENT_REMOVES",segment,table.concat(names," / "));end
     end
-    local removing=clearFirst or clearLater;
     if removing then
-        local timing=clearFirst and (clearLater and "LOC_BS_CLEAR_TIMING" or "LOC_BS_CLEAR_AT_START")
-            or "LOC_BS_CLEAR_AT_COMPLETION";
-        text=text.."[NEWLINE]"..Locale.Lookup(timing);
+        text=text.."[NEWLINE]"..Locale.Lookup("LOC_BS_CLEAR_AT_START");
     end
     popup:AddText(text);
     popup:AddConfirmButton(Locale.Lookup(removing and "LOC_BS_CLEAR_ACCEPT" or "LOC_YES"),function()begin(city,span);end);

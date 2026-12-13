@@ -1,5 +1,17 @@
 # Changelog
 
+## 55 (2026-12-13)
+
+### 简体中文
+
+- 确认并开工时，整座桥一次清除提示中列出的加成资源、地貌和改良设施。取消选址会保留原状。
+- 旧版存档中已开工的桥沿用原来的清理时间。新桥完工时不会再次清理施工期间新出现的资源或设施。
+
+### English
+
+- Starting a bridge now clears the listed bonus resources, features and improvements from every tile at once. Cancelling placement leaves all tiles untouched.
+- Bridges already in progress in older saves keep their original clearing schedule. Completing a new bridge cannot use the same approval to remove new resources or improvements.
+
 ## 54 (2026-12-13)
 
 ### 简体中文

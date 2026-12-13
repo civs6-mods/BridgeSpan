@@ -1,6 +1,6 @@
 # BridgeSpan 自由造桥
 
-[English](README.md) · **简体中文** · [Steam 创意工坊订阅](https://steamcommunity.com/sharedfiles/filedetails/?id=3838759919) · [下载 v54 安装包](https://github.com/civs6-mods/BridgeSpan/releases/download/v54/BridgeSpan-v54.zip)
+[English](README.md) · **简体中文** · [Steam 创意工坊订阅 v55](https://steamcommunity.com/sharedfiles/filedetails/?id=3838759919) · [下载 v55 安装包](https://github.com/civs6-mods/BridgeSpan/releases/download/v55/BridgeSpan-v55.zip)
 
 **在《文明 VI》的浅海和湖面上，自由修建连接两岸的桥梁。** 陆军和商人可以过桥，船只仍可穿过桥身水格。
 
@@ -26,11 +26,11 @@
 
 ## 当前版本
 
-[直接下载自由造桥 v54 安装包](https://github.com/civs6-mods/BridgeSpan/releases/download/v54/BridgeSpan-v54.zip) · [查看历史版本](https://github.com/civs6-mods/BridgeSpan/releases)
+[直接下载自由造桥 v55 安装包](https://github.com/civs6-mods/BridgeSpan/releases/download/v55/BridgeSpan-v55.zip) · [查看历史版本](https://github.com/civs6-mods/BridgeSpan/releases)
 
-**v54 · 2026 年 12 月 13 日**
+**v55 · 2026 年 12 月 13 日**
 
-桥身可以覆盖鱼、螃蟹等可移除的加成资源。选好路线后，确认框会逐格列出将移除的资源、地貌和改良设施。取消后保留原状。确认建造后，首格在开工时清除，其余格在完工时清除，不会获得收获收益。
+桥身可以覆盖鱼、螃蟹等可移除的加成资源。选好路线后，确认框会逐格列出将移除的资源、地貌和改良设施。取消后保留原状。确认并开工时，整座桥一次清除清单中的所有内容，不会获得收获收益。旧版存档中已开工的桥沿用原来的清理时间。
 
 ## 安装与使用
 
@@ -67,13 +67,13 @@
 
 | 路径 | 内容 |
 | --- | --- |
-| `mod/` | v54 完整可安装包，含 Lua、SQL、界面、编译美术资源 |
+| `mod/` | v55 完整可安装包，含 Lua、SQL、界面、编译美术资源 |
 | `art/damage/` | 三种跨度的可编辑 Blender 受损模型、构建脚本和资源模板 |
 | `native/` | v46 及更早版本使用的游戏核心源码 |
 | `tests/` | 选址、方案面板、清理、科技解锁、损坏与维修的离线回归 |
 | `scripts/` | 包完整性验证、离线测试与 ZIP 打包 |
 | `workshop/` | 工坊中英文说明、封面、截图及顺序 |
-| `release-manifest.json` | v54 的 69 个安装文件 SHA-256 清单 |
+| `release-manifest.json` | v55 的 69 个安装文件 SHA-256 清单 |
 
 快速验证与打包：
 
@@ -84,7 +84,7 @@ python scripts/test.py
 python scripts/package.py
 ```
 
-生成 `dist/BridgeSpan-v54.zip`。打包命令见[开发说明](docs/DEVELOPMENT.md)。
+生成 `dist/BridgeSpan-v55.zip`。打包命令见[开发说明](docs/DEVELOPMENT.md)。
 
 </details>
 

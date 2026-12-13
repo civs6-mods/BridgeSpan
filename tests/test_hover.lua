@@ -18,7 +18,11 @@ local options={[3]={[10]={p3}},[2]={[10]={p2},[30]={plan(30,2,2,{30,31})}},[1]={
 BridgeSpanDistrict={Length=function(h)if h==1 or h==2 then return h end end,
  VisitPlacements=function(_,n,cb) calls.visit=calls.visit+1;for anchor,choices in pairs(options[n])do cb(anchor,choices)end end,
  PlacementDistrict=function(p)return {Hash=100+p.Span*6+p.Direction,Index=p.Span,Name="Bridge"}end,
- HasResourceSupport=function(s)return s.Span>1 and s.Clearance[tostring(s.Plots[2])].Resource==7 end,
+ NeedsSupportClearance=function(s)
+  if s.Span==1 then return false end
+  local tile=s.Clearance[tostring(s.Plots[2])]
+  return tile.Resource==7 or tile.Feature==5 or tile.Improvement==6
+ end,
  ClearanceKey=function(s)return "approved-"..s.Anchor end,
  Find=function()return legal end,SameClearance=function()return unchanged end};
 GameInfo={Features={},Improvements={}};
@@ -125,19 +129,22 @@ assert(popup.confirmLabel=='LOC_BS_CLEAR_ACCEPT');popup.cancel();
 mode=1;hash=2;cursor=30;
 PlayerOperations={EXECUTE_SCRIPT=88};
 UI.RequestPlayerOperation=function(owner,op,args)
- assert(owner==0 and op==88 and requested==1);sent=args;
+ assert(owner==0 and op==88 and (requested==1 or requested==2));sent=args;
 end
 p.Clearance['31'].Resource=7;
 ConfirmPlaceDistrict();assert(popup.text:find('LOC_BS_PLACEMENT_REMOVES:2,Kelp / Crabs / Fishery',1,true));
-assert(popup.text:find('LOC_BS_CLEAR_AT_COMPLETION',1,true) and popup.confirmLabel=='LOC_BS_CLEAR_ACCEPT');
+assert(popup.text:find('LOC_BS_CLEAR_AT_START',1,true) and popup.confirmLabel=='LOC_BS_CLEAR_ACCEPT');
 popup.cancel();p.Clearance['30'].Resource=7;
-ConfirmPlaceDistrict();assert(popup.text:find('LOC_BS_CLEAR_TIMING',1,true));
+ConfirmPlaceDistrict();assert(popup.text:find('LOC_BS_CLEAR_AT_START',1,true));
 assert(popup.text:find('LOC_BS_PLACEMENT_REMOVES:1,Crabs',1,true));
 popup.cancel();assert(not sent and requested==1);
 p.Clearance['30'].Resource=-1;
 ConfirmPlaceDistrict();popup.confirm();
 assert(requested==2 and sent and sent.OnStart=='BridgeSpan_DistrictPlan' and sent.ConfirmedClearance=='approved-30');
 assert(sent.CityID==7 and sent.Anchor==30 and sent.Span==2 and sent.Direction==2);
+mode=1;hash=2;cursor=30;sent=nil;p.Clearance['31'].Resource=-1;
+ConfirmPlaceDistrict();assert(popup.text:find('LOC_BS_CLEAR_AT_START',1,true));popup.confirm();
+assert(requested==3 and sent and sent.ConfirmedClearance=='approved-30',"missing feature-only confirmation");
 print("PASS: named bonus resource, cancellation and exact approval before native build");
 handlers.mode(1,0);mode=0;hash=99;RealizeCurrentPlaceDistrictOrWonderPlot();
 RealizePlotArtForDistrictPlacement();ConfirmPlaceDistrict();

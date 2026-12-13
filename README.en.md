@@ -1,6 +1,6 @@
 # BridgeSpan — Build Your Own Bridges
 
-[简体中文](README.zh-CN.md) · **English** · [Subscribe on Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3838759919) · [Download v54](https://github.com/civs6-mods/BridgeSpan/releases/download/v54/BridgeSpan-v54.zip)
+[简体中文](README.zh-CN.md) · **English** · [Subscribe to v55 on Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3838759919) · [Download v55](https://github.com/civs6-mods/BridgeSpan/releases/download/v55/BridgeSpan-v55.zip)
 
 **Build your own bridges across the coast and lakes in Civilization VI.** Connect the shores for land units and traders, while ships can still travel through the bridge's water tiles.
 
@@ -26,11 +26,11 @@ A completed three-tile sea bridge, captured in Civilization VI. Click the image 
 
 ## Current release
 
-[Download BridgeSpan v54 for manual installation](https://github.com/civs6-mods/BridgeSpan/releases/download/v54/BridgeSpan-v54.zip) · [All mod releases](https://github.com/civs6-mods/BridgeSpan/releases)
+[Download BridgeSpan v55 for manual installation](https://github.com/civs6-mods/BridgeSpan/releases/download/v55/BridgeSpan-v55.zip) · [All mod releases](https://github.com/civs6-mods/BridgeSpan/releases)
 
-**v54 · December 13, 2026**
+**v55 · December 13, 2026**
 
-Bridges can now replace eligible bonus resources such as Fish and Crabs. Review resources, features and improvements by tile before building. Cancelling leaves them intact. The first tile is cleared at placement and the remaining tiles at completion. No harvest yields are awarded.
+Bridges can now replace eligible bonus resources such as Fish and Crabs. Review resources, features and improvements by tile before building. Cancelling leaves them intact. Construction clears the listed items from all bridge tiles as soon as work starts. Bridges already under construction in older saves keep their original clearing schedule. No harvest yields are awarded.
 
 ## Installation & use
 
@@ -67,13 +67,13 @@ In-game map tests covered all three spans. A Warrior walked across each complete
 
 | Path | Contents |
 | --- | --- |
-| `mod/` | Complete v54 installable package: Lua, SQL, UI, and compiled art |
+| `mod/` | Complete v55 installable package: Lua, SQL, UI, and compiled art |
 | `art/damage/` | Editable damaged Blender models, build scripts and resource templates for all three spans |
 | `native/` | Historical game-core sources for v46 and earlier |
 | `tests/` | Offline placement, picker, clearance, technology, damage and repair regressions |
 | `scripts/` | Package verification, offline tests and ZIP packaging |
 | `workshop/` | English, Simplified Chinese and combined descriptions, cover, screenshots and gallery order |
-| `release-manifest.json` | SHA-256 hashes for the 69 v54 package files |
+| `release-manifest.json` | SHA-256 hashes for the 69 v55 package files |
 
 Quick verification and packaging:
 
@@ -84,7 +84,7 @@ python scripts/test.py
 python scripts/package.py
 ```
 
-The ZIP is written to `dist/BridgeSpan-v54.zip`. See the [development guide](docs/DEVELOPMENT.md).
+The ZIP is written to `dist/BridgeSpan-v55.zip`. See the [development guide](docs/DEVELOPMENT.md).
 
 </details>
 
