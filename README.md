@@ -1,5 +1,7 @@
 # BridgeSpan — Build Your Own Bridges
 
+[![Current Steam Workshop subscribers and public rating](https://raw.githubusercontent.com/civs6-mods/.github/main/assets/workshop/BridgeSpan.en.svg)](https://steamcommunity.com/sharedfiles/filedetails/?id=3838759919) [![Latest release](https://img.shields.io/github/v/release/civs6-mods/BridgeSpan?include_prereleases&sort=date&label=Latest%20release&color=2563a1)](https://github.com/civs6-mods/BridgeSpan/releases) [![GitHub downloads](https://img.shields.io/github/downloads-pre/civs6-mods/BridgeSpan/total?label=GitHub%20downloads&color=08765f)](https://github.com/civs6-mods/BridgeSpan/releases)
+
 [简体中文](README.zh-CN.md) · **English** · [Subscribe to v55 on Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3838759919) · [Download v55](https://github.com/civs6-mods/BridgeSpan/releases/download/v55/BridgeSpan-v55.zip)
 
 **Build your own bridges across the coast and lakes in Civilization VI.** Connect the shores for land units and traders, while ships can still travel through the bridge's water tiles.
