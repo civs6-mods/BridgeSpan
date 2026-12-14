@@ -1,5 +1,7 @@
 # BridgeSpan 自由造桥
 
+[![Steam 创意工坊当前订阅人数及公开评分](https://raw.githubusercontent.com/civs6-mods/.github/main/assets/workshop/BridgeSpan.zh-CN.svg)](https://steamcommunity.com/sharedfiles/filedetails/?id=3838759919) [![最新版本](https://img.shields.io/github/v/release/civs6-mods/BridgeSpan?include_prereleases&sort=date&label=%E6%9C%80%E6%96%B0%E7%89%88%E6%9C%AC&color=2563a1)](https://github.com/civs6-mods/BridgeSpan/releases) [![GitHub 下载量](https://img.shields.io/github/downloads-pre/civs6-mods/BridgeSpan/total?label=GitHub%20%E4%B8%8B%E8%BD%BD%E9%87%8F&color=08765f)](https://github.com/civs6-mods/BridgeSpan/releases)
+
 [English](README.md) · **简体中文** · [Steam 创意工坊订阅 v55](https://steamcommunity.com/sharedfiles/filedetails/?id=3838759919) · [下载 v55 安装包](https://github.com/civs6-mods/BridgeSpan/releases/download/v55/BridgeSpan-v55.zip)
 
 **在《文明 VI》的浅海和湖面上，自由修建连接两岸的桥梁。** 陆军和商人可以过桥，船只仍可穿过桥身水格。
